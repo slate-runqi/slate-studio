@@ -1,0 +1,1709 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SLATE Studio — 独立品牌店铺体验与转化设计</title>
+<meta name="description" content="SLATE Studio — 1-on-1 Shopify storefront & mobile conversion design for independent consumer brands, backed by hands-on experience across 50+ e-commerce brands and source factories.">
+<style>
+@font-face{font-family:"Instrument Sans";font-weight:400;font-style:normal;src:url(assets/fonts/sans-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";font-weight:500;font-style:normal;src:url(assets/fonts/sans-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";font-weight:600;font-style:normal;src:url(assets/fonts/sans-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Serif";font-weight:400;font-style:normal;src:url(assets/fonts/serif-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Serif";font-weight:400;font-style:italic;src:url(assets/fonts/serif-400-italic.woff2) format("woff2");font-display:swap}
+
+:root{
+  --bone:#F4F0E8;
+  --ivory:#FAF8F3;
+  --plaster:#EAE4D8;
+  --warm:#EFE7D6;
+  --sage:#E2EAE1;
+  --sage-deep:#254C3C;
+  --ink:#151514;
+  --ink-2:#47443E;
+  --muted:#6D685E;
+  --vermilion:#C23A1F;
+  --vermilion-tint:#FAF0EC;
+  --sage-tint:#F0F4EF;
+  --night:#141918;
+  --line:rgba(21,21,20,.15);
+  --border:1px solid #151514;
+  --serif:"Instrument Serif","Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,serif;
+  --sans:"Instrument Sans","Microsoft YaHei","PingFang SC",Arial,sans-serif;
+  --wrap:min(1280px, calc(100% - 48px));
+  scroll-behavior:smooth;
+}
+*{box-sizing:border-box;min-width:0}
+::selection{background:var(--vermilion);color:var(--ivory)}
+html,body{margin:0;padding:0;background:var(--bone);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+html[lang="en"] .zh, html[lang="zh-CN"] .en, [hidden]{display:none!important}
+section[id]{scroll-margin-top:88px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a:focus-visible,button:focus-visible{outline:2px solid var(--vermilion);outline-offset:3px}
+.wrap{width:var(--wrap);margin:0 auto}
+
+/* BAND 1: Top Strip */
+.topbar{background:var(--warm);border-bottom:var(--border);text-align:center;padding:8px 16px;font-size:13px;font-weight:500}
+.topbar a{text-decoration:underline;text-underline-offset:3px;font-weight:600;color:var(--vermilion);margin-left:6px;white-space:nowrap}
+
+/* BAND 2: Exact Oddit 3-Zone Header */
+header{position:sticky;top:0;z-index:30;background:rgba(244,240,232,.95);backdrop-filter:blur(8px);border-bottom:var(--border)}
+.hdr-in{width:var(--wrap);margin:0 auto;height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font:400 32px/1 var(--serif);letter-spacing:.05em;display:inline-flex;align-items:baseline;flex:none}
+.logo::after{content:"";width:7px;height:7px;background:var(--vermilion);display:inline-block;margin-left:3px}
+.pill-nav{display:flex;align-items:center;gap:24px;border:var(--border);border-radius:999px;padding:9px 24px;background:var(--ivory);font-size:14px;font-weight:500}
+.pill-nav a{display:inline-flex;align-items:center;gap:6px;transition:color .15s}
+.pill-nav a::before{content:"✦";font-size:10px;color:var(--vermilion)}
+.pill-nav a:hover{color:var(--vermilion)}
+.hdr-right{display:flex;align-items:center;gap:14px;flex:none}
+.lang-sw{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
+.lang-sw button{min-height:36px;padding:0 4px}
+.lang-sw button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:11px 20px;border:var(--border);border-radius:6px;
+  font-size:14px;font-weight:600;box-shadow:3px 3px 0 var(--ink);
+  transition:transform .14s ease, box-shadow .14s ease, background .14s ease;
+}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn-primary{background:var(--vermilion);color:var(--ivory)}
+.btn-primary:hover{background:#A93018}
+.btn-ivory{background:var(--ivory);color:var(--ink)}
+.btn-sage{background:var(--sage);color:var(--ink)}
+.menu-btn{display:none;min-height:44px;padding:0 12px;border:var(--border);border-radius:6px;background:var(--ivory);font-size:14px;font-weight:600}
+
+/* BAND 3: Hero */
+.hero{padding:58px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--vermilion);margin-bottom:14px}
+h1{font:400 clamp(44px,5.1vw,74px)/1.02 var(--serif);letter-spacing:-.02em;margin:0 0 20px;text-wrap:balance}
+h1 em{color:var(--vermilion);font-style:italic;white-space:nowrap}
+:lang(zh-CN) h1{font-size:clamp(32px,4.1vw,60px);line-height:1.18}
+:lang(zh-CN) h1 em{font-style:normal}
+.hero-lead{font-size:18px;line-height:1.6;color:var(--ink-2);max-width:46ch;margin:0 0 26px}
+.hero-acts{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero-note{margin-top:14px;font-size:13px;color:var(--muted)}
+
+.hero-stage{background:var(--plaster);border:var(--border);border-radius:10px;padding:18px;box-shadow:6px 6px 0 var(--ink)}
+.hs-bar{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.hs-dots{display:flex;gap:6px}
+.hs-dots i{width:9px;height:9px;border-radius:50%;border:var(--border);background:var(--ivory);display:block}
+.hs-dots i:first-child{background:var(--vermilion)}
+.hs-collage{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}
+.hs-card{border:var(--border);border-radius:6px;overflow:hidden;background:var(--ivory);display:flex;flex-direction:column}
+.hs-card img{width:100%;height:262px;object-fit:cover}
+.hs-cap{padding:9px 12px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;border-top:var(--border)}
+.hs-cap span{color:var(--muted)}
+.hs-right{display:flex;flex-direction:column;gap:12px}
+.hs-mini{border:var(--border);border-radius:6px;overflow:hidden;background:var(--ivory)}
+.hs-mini img{width:100%;height:136px;object-fit:cover}
+.hs-stat{flex:1;border:var(--border);border-radius:6px;background:var(--night);color:var(--bone);padding:15px;display:flex;flex-direction:column;justify-content:space-between}
+.hs-stat b{font:400 42px/1 var(--serif)}
+.hs-stat p{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:#D4CFC5}
+
+/* BAND 4: Immediate Partner Marquee Strip */
+.proof-band{position:relative;border-top:var(--border);border-bottom:var(--border);background:var(--ivory);padding:32px 0 34px}
+.proof-label{position:absolute;top:-13px;left:max(24px, calc((100% - 1280px)/2));background:var(--bone);padding:2px 14px;border:var(--border);border-radius:999px;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.proof-label i{color:var(--vermilion);font-style:normal}
+.mq-wrap{overflow:hidden;padding:0 24px;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.mq-track{display:flex;width:max-content;gap:40px;animation:marquee 40s linear infinite}
+.mq-wrap:hover .mq-track{animation-play-state:paused}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes marqueeRev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.mq-item{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.mq-brand{font:400 27px/1.1 var(--serif);letter-spacing:-.01em}
+:lang(zh-CN) .mq-brand{font-size:22px}
+.mq-metric{font-size:11.5px;font-weight:600;padding:2px 8px;border:1px solid var(--line);border-radius:4px;background:var(--plaster);color:var(--ink-2)}
+.hang-tag{position:absolute;bottom:-15px;right:max(24px, calc((100% - 1280px)/2));background:var(--sage);border:var(--border);border-radius:5px;padding:4px 12px;font-size:12px;font-weight:600;box-shadow:2px 2px 0 var(--ink)}
+
+/* Before / After Showcase */
+.ba-sec{padding:84px 0 76px}
+.sec-head{text-align:center;max-width:740px;margin:0 auto 36px}
+h2{font:400 clamp(34px,4vw,54px)/1.08 var(--serif);letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+:lang(zh-CN) h2{font-size:clamp(28px,3.3vw,44px);line-height:1.2}
+.sec-sub{font-size:16.5px;color:var(--ink-2);margin:0;line-height:1.55}
+
+/* Top compact slide switcher + mobile Original/Redesign toggle */
+.ba-top-bar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.ba-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:26px}
+.ba-controls.ba-controls-top{margin-top:0}
+.ba-arrow{width:40px;height:40px;border-radius:50%;border:var(--border);background:var(--ivory);display:grid;place-items:center;font-size:17px;box-shadow:2px 2px 0 var(--ink);transition:background .12s}
+.ba-arrow:hover{background:var(--plaster)}
+.ba-ind{padding:7px 18px;border:var(--border);border-radius:999px;background:var(--ivory);font-size:13px;font-weight:600}
+
+.mob-view-sw{
+  display:none;align-items:center;gap:4px;padding:4px;
+  border:var(--border);border-radius:999px;background:var(--ivory);
+  margin:0 auto 18px;width:fit-content;box-shadow:2px 2px 0 var(--ink);
+}
+.mob-view-sw button{
+  min-height:36px;padding:0 16px;border-radius:999px;
+  font-size:13px;font-weight:600;color:var(--ink-2);transition:background .15s, color .15s;
+}
+.mob-view-sw button[aria-pressed="true"]{background:var(--ink);color:var(--bone)}
+
+.ba-pair-wrap{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:center;
+  max-width:980px;margin:0 auto;
+}
+.ba-arrow-mid{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  padding:14px 12px;border:var(--border);border-radius:999px;background:var(--warm);
+  box-shadow:3px 3px 0 var(--ink);text-align:center;min-width:90px;
+}
+.ba-arrow-mid b{font-size:22px;line-height:1;color:var(--vermilion)}
+.ba-arrow-mid span{font-size:11.5px;font-weight:700;line-height:1.25}
+
+.phone-col{display:flex;flex-direction:column;align-items:center}
+.phone-pill{margin-bottom:-13px;z-index:4;padding:4px 16px;border:var(--border);border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.pill-before{background:var(--plaster);color:var(--ink-2)}
+.pill-after{background:var(--vermilion);color:var(--ivory)}
+
+.phone-frame{
+  width:100%;max-width:356px;aspect-ratio:390/825;
+  border:var(--border);border-radius:16px;overflow:hidden;position:relative;
+  box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column;
+  background:#fff;
+}
+.phone-frame.before-frame{border-color:#5A564E;box-shadow:4px 4px 0 rgba(21,21,20,.35)}
+.phone-frame.after-frame{background:var(--ivory);border-width:1.5px}
+
+/* Left phone (Slide 1): left number rail so pins NEVER cover screenshot text */
+.before-canvas{position:relative;width:100%;height:100%;background:#fff;padding-left:28px}
+.before-stage{position:relative;width:100%;height:100%;background:#fff}
+.phone-raw{width:100%;height:100%;object-fit:cover;object-position:top center;filter:saturate(.68) contrast(.97) brightness(.98)}
+.ann-box{
+  position:absolute;border:1.8px dashed var(--vermilion);border-radius:5px;
+  background:rgba(194,58,31,.05);transition:background .18s, box-shadow .18s, border-style .18s;
+  pointer-events:none;
+}
+.ann-box.active{border-style:solid;background:rgba(194,58,31,.15);box-shadow:0 0 0 3px rgba(194,58,31,.2)}
+.ann-pin{
+  position:absolute;top:50%;left:-25px;transform:translateY(-50%);width:19px;height:19px;border-radius:50%;
+  background:var(--vermilion);color:#fff;font-size:11px;font-weight:700;
+  display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.22);
+}
+.ann-1{top:9.5%;left:2%;right:2.5%;height:56%}
+.ann-1 .ann-pin{top:10px;transform:none}
+.ann-2{top:79.2%;left:1.5%;right:4%;height:4.4%}
+.ann-3{top:85.2%;left:1.5%;right:4%;height:4.8%}
+.ann-4{bottom:0.8%;left:1.5%;right:2%;height:7.8%}
+
+/* Right phone: FULL-COLOR REDESIGN */
+.re-ui{height:100%;display:flex;flex-direction:column;background:var(--ivory);color:var(--ink);text-align:left}
+.re-nav{
+  padding:10px 14px;display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;font-weight:700;letter-spacing:.03em;border-bottom:1px solid var(--line);background:var(--ivory);
+}
+.re-hero{
+  position:relative;height:35%;overflow:hidden;border-bottom:var(--border);background:#fff;flex:none;
+}
+.re-hero.dark-bg{background:#1b221e}
+.re-hero-img{width:100%;height:100%;object-fit:contain;object-position:center;padding:12px;background:#fff;transition:opacity .15s ease}
+.re-hero-img.cover-mode{object-fit:cover;padding:0;background:#1b221e}
+.re-hero-img.fading{opacity:0}
+.re-hero-tag{
+  position:absolute;top:10px;left:10px;z-index:2;
+  background:rgba(20,25,24,.88);color:var(--bone);
+  padding:3px 9px;border-radius:4px;font-size:10.5px;font-weight:600;letter-spacing:.04em;
+}
+.re-inset{
+  position:absolute;bottom:10px;right:10px;width:68px;height:68px;z-index:2;
+  background:#fff;border:var(--border);border-radius:6px;padding:0;
+  box-shadow:3px 3px 0 rgba(21,21,20,.6);overflow:hidden;
+  transition:opacity .15s ease, transform .15s ease;
+}
+.re-inset.is-hidden{opacity:0;pointer-events:none;transform:scale(.92)}
+.re-inset img{width:100%;height:100%;object-fit:cover}
+.re-zone{position:relative;transition:background .18s, box-shadow .18s}
+.re-zone.active{box-shadow:inset 0 0 0 2px var(--sage-deep);background:rgba(37,76,60,.09)}
+
+.re-thumbs{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:none;
+  padding:7px 12px;background:var(--bone);border-bottom:1px solid var(--line);
+}
+.re-thumb{
+  font-size:10.5px;font-weight:600;padding:5px 8px;border:1px solid var(--line);
+  border-radius:4px;background:var(--ivory);text-align:center;color:var(--ink-2);
+  transition:background .12s, color .12s, border-color .12s;
+}
+.re-thumb[aria-pressed="true"]{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+
+.re-body{flex:1;padding:11px 14px 10px;display:flex;flex-direction:column;justify-content:space-between;gap:7px}
+.re-title-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.re-title{font:400 20px/1.15 var(--serif);margin:0}
+:lang(zh-CN) .re-title{font-size:17.5px}
+.re-price{font-size:17px;font-weight:700;white-space:nowrap;flex:none}
+.re-desc{font-size:11.5px;color:var(--ink-2);margin:2px 0 0;line-height:1.35}
+
+/* ② Buyer Review Card inside redesigned phone */
+.re-review-card{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:6px;
+  padding:8px 10px;font-size:11px;line-height:1.38;
+}
+.re-rev-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;font-weight:700;font-size:11px;gap:6px}
+.re-rev-stars{color:#B45309}
+.re-rev-badge{font-size:10px;color:var(--sage-deep);background:var(--sage);padding:1px 7px;border-radius:3px;white-space:nowrap;flex:none}
+.re-rev-quote{color:var(--ink);margin:0;font-size:11px;line-height:1.38}
+.re-rev-note{font-size:10px;color:var(--muted);margin-top:3px;display:block}
+
+/* ③ Policy Bar — single crisp row, no awkward wrapping */
+.re-trust-bar{
+  position:relative;background:var(--sage);border:1px solid rgba(37,76,60,.32);border-radius:6px;
+  padding:7px 6px;font-size:10px;font-weight:600;color:var(--sage-deep);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center;align-items:center;
+}
+.re-trust-bar > span{white-space:nowrap}
+
+.re-bundles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.re-bopt{
+  border:1px solid var(--line);border-radius:5px;padding:6px 8px;background:#fff;
+  text-align:left;font-size:11px;line-height:1.25;
+}
+.re-bopt strong{display:block;font-size:11.5px}
+.re-bopt span{color:var(--muted);font-size:10.5px}
+.re-bopt[aria-pressed="true"]{border:1.5px solid var(--ink);background:var(--warm)}
+
+.re-fit-anchor{
+  font-size:10.5px;color:var(--ink-2);background:var(--bone);border:1px solid var(--line);
+  border-radius:5px;padding:5px 9px;text-align:center;line-height:1.3;
+}
+.re-size-lbl{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:10.5px;font-weight:600;color:var(--ink-2);margin-bottom:4px;
+}
+.re-size-lbl span:last-child{font-weight:500;color:var(--muted)}
+
+.re-cta-wrap{position:relative}
+.re-offer-line{text-align:center;font-size:10.5px;font-weight:600;color:var(--vermilion);margin-bottom:5px}
+.re-cta{
+  width:100%;min-height:42px;border-radius:6px;border:var(--border);
+  background:var(--ink);color:var(--bone);font-size:13px;font-weight:600;
+  box-shadow:2px 2px 0 var(--vermilion);transition:background .15s;
+}
+.re-cta:hover{background:var(--vermilion)}
+.re-toast{font-size:11px;font-weight:600;color:var(--sage-deep);text-align:center;min-height:14px;margin-top:3px}
+
+/* Slide 2 Before: Authentic ordinary system-sans template (zero reuse of .re-title / .re-cta!) */
+.old-ui{
+  height:100%;display:flex;flex-direction:column;background:#F8F8F7;color:#333;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;
+  text-align:left;
+}
+.old-nav{
+  padding:11px 14px;display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;font-weight:700;letter-spacing:.05em;color:#222;
+  background:#fff;border-bottom:1px solid #E2E2E0;flex:none;
+}
+.old-icons{display:inline-flex;align-items:center;gap:12px;color:#444}
+.old-icons svg{width:16px;height:16px;display:block}
+.old-img{
+  position:relative;height:52%;background:#EAEAE8;overflow:hidden;flex:none;
+  border-bottom:1px solid #E2E2E0;
+}
+.old-img img{width:100%;height:100%;object-fit:cover;object-position:center 68%;filter:saturate(.65) contrast(.95)}
+.old-body{
+  flex:1;padding:14px 14px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;
+  background:#F8F8F7;
+}
+.old-title{font-size:18px;font-weight:600;color:#222;margin:0;line-height:1.25}
+.old-price-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px}
+.old-price{font-size:15.5px;font-weight:600;color:#222}
+.old-ship{font-size:11px;color:#6E6E6B}
+.old-sku{font:10.5px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;color:#6A6A67;margin:6px 0 0;padding:7px 9px;background:#EFEFED;border:1px solid #E0E0DD;border-radius:4px}
+.old-policy-muted{font-size:10.5px;color:#767672;padding:6px 0;border-top:1px solid #E5E5E2;border-bottom:1px solid #E5E5E2}
+.old-stack{position:relative;margin-top:4px}
+.old-btn{
+  width:100%;min-height:42px;border-radius:4px;border:1px solid #B5B5B2;
+  background:#DEDEDC;color:#444;font-size:13px;font-weight:600;cursor:default;
+}
+.old-promo{
+  position:absolute;inset:-4px 0;background:#C23A1F;color:#fff;font-weight:700;font-size:12px;
+  display:grid;place-items:center;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.18);
+}
+.old-zone{position:relative;border-radius:5px;transition:box-shadow .18s, background .18s}
+.old-zone.active{box-shadow:0 0 0 2px var(--vermilion);background:rgba(194,58,31,.08)}
+
+.mob-sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mob-sizes button{min-height:32px;border:1px solid var(--line);border-radius:4px;background:#fff;font-size:11.5px;font-weight:600}
+.mob-sizes button[aria-pressed="true"]{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+
+/* Below phones: 4-column interactive Comparison Table (both Slide 1 & Slide 2!) */
+.diff-table{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  max-width:1120px;margin:28px auto 0;
+}
+.diff-card{
+  text-align:left;border:var(--border);border-radius:8px;background:var(--ivory);
+  padding:14px 14px;transition:transform .14s, box-shadow .14s, background .14s;
+}
+.diff-card:hover,.diff-card.active{background:var(--warm);transform:translateY(-2px);box-shadow:4px 4px 0 var(--ink)}
+.diff-head{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:13.5px;font-weight:700}
+.diff-num{
+  width:21px;height:21px;border-radius:50%;background:var(--vermilion);color:#fff;
+  font-size:11.5px;font-weight:700;display:grid;place-items:center;flex:none;
+}
+.diff-before{font-size:12px;color:var(--muted);margin:0 0 4px;line-height:1.4}
+.diff-after{font-size:12.5px;color:var(--ink);font-weight:600;margin:0;line-height:1.4}
+.diff-after::before{content:"→ ";color:var(--sage-deep);font-weight:700}
+
+.ba-foot{text-align:center;font-size:12px;color:var(--muted);margin-top:14px}
+
+/* Selected Merchant Proof Strip */
+.slice-band{border-top:var(--border);border-bottom:var(--border);background:var(--warm);padding:26px 0}
+.slice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.slice-item{display:flex;align-items:baseline;gap:14px;padding-right:16px;border-right:1px solid var(--line)}
+.slice-item:last-child{border-right:0}
+.slice-brand{font:400 22px/1.15 var(--serif);color:var(--vermilion);white-space:nowrap;flex:none}
+:lang(zh-CN) .slice-brand{font-size:19px}
+.slice-txt{font-size:13.5px;color:var(--ink);line-height:1.45;font-weight:500}
+
+/* BAND 7: Oddit Bento Grid */
+.bento-sec{padding:76px 0;background:var(--ivory)}
+.tags-row{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:12px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.tags-row > span::before{content:"✦ ";color:var(--vermilion)}
+.bento-grid{display:grid;grid-template-columns:1fr 1.38fr;gap:20px;margin-top:38px}
+.b-card{border:var(--border);border-radius:10px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.b-plaster{background:var(--plaster)}
+.b-sage{background:var(--sage)}
+.b-full{grid-column:1 / -1;background:var(--bone);display:grid;grid-template-columns:1fr 1.05fr;gap:28px;align-items:center;padding:26px}
+.b-kicker{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--vermilion);margin-bottom:6px}
+.b-card h3{font:400 clamp(25px,2.3vw,32px)/1.14 var(--serif);margin:0 0 8px}
+:lang(zh-CN) .b-card h3{font-size:clamp(21px,1.9vw,26px);line-height:1.25}
+.b-card p{margin:0;font-size:14.5px;color:var(--ink-2);line-height:1.55}
+.b-img{border:var(--border);border-radius:7px;overflow:hidden;background:var(--ivory)}
+.b-img img{width:100%;height:196px;object-fit:cover}
+.b-img-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.b-img-pair .b-img img{height:196px}
+.b-quote-bar{margin-top:6px;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:600}
+
+/* BAND 8: 3-Col Micro-Feature Bar */
+.micro-band{border-top:var(--border);border-bottom:var(--border);background:var(--warm);padding:34px 0}
+.micro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;text-align:center}
+.micro-ico{width:30px;height:30px;margin:0 auto 10px;color:var(--vermilion)}
+.micro-item strong{display:block;font:400 22px/1.2 var(--serif);margin-bottom:5px}
+:lang(zh-CN) .micro-item strong{font-size:19px}
+.micro-item span{font-size:13px;color:var(--ink-2);display:block;max-width:30ch;margin:0 auto}
+
+/* 50-Brand & Factory Wall */
+.partners-sec{padding:76px 0 78px;background:var(--bone)}
+.partners-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.partners-head h2{margin-bottom:6px}
+.wall-currency-note{margin:6px 0 0;font-size:13px;color:var(--ink-2)}
+.big-badge{display:inline-flex;align-items:center;gap:12px;padding:11px 18px;border:var(--border);border-radius:8px;background:var(--ivory);box-shadow:3px 3px 0 var(--ink)}
+.big-badge b{font:400 42px/1 var(--serif);color:var(--vermilion)}
+.big-badge div{font-size:12.5px;line-height:1.35;font-weight:600}
+.big-badge small{display:block;font-weight:400;color:var(--muted)}
+
+.cat-strip{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:12px;margin-bottom:20px;align-items:stretch}
+.cs-btn{
+  display:flex;align-items:center;gap:12px;text-align:left;
+  height:88px;padding:8px 12px 8px 8px;
+  border:var(--border);border-radius:8px;background:var(--ivory);
+  transition:transform .14s, box-shadow .14s, background .14s;
+}
+.cs-btn:hover{transform:translateY(-1px);box-shadow:3px 3px 0 var(--ink)}
+.cs-btn[aria-pressed="true"]{background:var(--warm);box-shadow:3px 3px 0 var(--vermilion);border-color:var(--vermilion)}
+.cs-thumb{width:70px;height:70px;border-radius:5px;border:1px solid var(--line);overflow:hidden;flex:none}
+.cs-thumb img{width:100%;height:100%;object-fit:cover}
+.cs-info{display:flex;flex-direction:column;gap:2px}
+.cs-num{font:400 24px/1 var(--serif);color:var(--vermilion)}
+.cs-lbl{font-size:13px;font-weight:700;line-height:1.2}
+.cs-sub{font-size:11px;color:var(--muted);line-height:1.2}
+.cs-all{
+  min-width:94px;padding:0 16px;border:var(--border);border-radius:8px;background:var(--ink);color:var(--bone);
+  font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+}
+.cs-all[aria-pressed="false"]{background:var(--ivory);color:var(--ink)}
+
+/* Compact 10-col x 5-row Partner Wall */
+.wall-group-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:8px 12px;border:var(--border);border-bottom:0;
+}
+.wgb-retail{background:var(--vermilion-tint);color:var(--vermilion);border-radius:8px 8px 0 0}
+.wgb-factory{background:var(--sage-tint);color:var(--sage-deep);margin-top:12px;border-radius:8px 8px 0 0}
+
+.compact-grid{
+  display:grid;grid-template-columns:repeat(10, 1fr);
+  border-top:var(--border);border-left:var(--border);
+  border-radius:0 0 8px 8px;overflow:hidden;
+}
+.pc{
+  text-align:left;border-right:var(--border);border-bottom:var(--border);
+  padding:9px 9px 8px;display:flex;flex-direction:column;gap:3px;
+  min-height:76px;transition:background .12s, box-shadow .12s;
+  background:var(--ivory);
+}
+.pc:hover,.pc:focus-visible,.pc.selected{background:var(--warm);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pc.dimmed{opacity:.24}
+.pc-num{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.pc-num i{width:6px;height:6px;border-radius:50%;display:inline-block}
+.pc-retail .pc-num i{background:var(--vermilion)}
+.pc-factory .pc-num i{background:var(--sage-deep)}
+.pc-name{font-size:12.5px;font-weight:700;line-height:1.25;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-rev{font-size:10.5px;font-weight:600;color:var(--ink-2);margin-top:auto;white-space:nowrap}
+/* Inline expansion row (mobile only) */
+.pc-inline{display:none}
+
+/* Compact live inspector strip right beneath the 50-partner wall */
+.roster-inspector{
+  margin-top:12px;padding:12px 16px;border:var(--border);border-radius:8px;background:var(--ivory);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-size:13px;
+}
+.ri-main{display:flex;flex-direction:column;gap:3px}
+.ri-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ri-main strong{font-size:14.5px;color:var(--ink)}
+.ri-meta{font-size:12.5px;color:var(--muted);font-weight:600}
+.ri-note{font-size:13.5px;color:var(--ink);font-weight:500}
+.ri-hint{font-size:12px;color:var(--muted)}
+.roster-foot{margin-top:12px;font-size:12px;color:var(--muted);line-height:1.5}
+
+/* BAND 10: Soft Sage Banner — 4 Ground Rules */
+.sage-banner{border-top:var(--border);border-bottom:var(--border);background:var(--sage);padding:56px 0;text-align:center}
+.sage-banner h2{margin-bottom:22px}
+.rules-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1020px;margin:0 auto}
+.r4-box{border:var(--border);border-radius:8px;background:var(--ivory);padding:16px 14px;text-align:left}
+.r4-box strong{display:block;font-size:14.5px;margin-bottom:4px;color:var(--ink)}
+.r4-box span{font-size:12.5px;color:var(--ink-2);line-height:1.45;display:block}
+
+/* BAND 11: Mission Split + 5 Clean Merchant Cards */
+.mission-sec{padding:76px 0 80px;background:var(--ivory)}
+.mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin-bottom:56px}
+.mission-grid p{font-size:16px;color:var(--ink-2);line-height:1.65;margin:0 0 14px;max-width:48ch}
+.mission-visual{border:var(--border);border-radius:10px;background:var(--plaster);padding:14px;box-shadow:5px 5px 0 var(--ink);display:grid;grid-template-columns:1.15fr .85fr;gap:12px}
+.mission-visual img{width:100%;height:244px;object-fit:cover;border:var(--border);border-radius:6px}
+
+.snap-grid{display:grid;grid-template-columns:repeat(5, 1fr);gap:14px}
+.snap-card{
+  position:relative;border:var(--border);border-radius:8px;background:var(--bone);
+  padding:18px 14px 26px;text-align:center;
+  display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+}
+.snap-idx{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--vermilion)}
+.snap-fact{font-size:12.5px;line-height:1.5;color:var(--ink);font-weight:500}
+.snap-brand{font:400 21px/1.1 var(--serif);color:var(--ink)}
+:lang(zh-CN) .snap-brand{font-size:18px}
+.snap-pill{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:2px 11px;border:var(--border);border-radius:999px;background:var(--warm);font-size:11px;font-weight:600}
+.snap-card:nth-child(even) .snap-pill{background:var(--sage)}
+
+/* BAND 12A: Warm Centered Email CTA + Ready-to-Send Draft Card */
+.warm-cta{border-top:var(--border);background:var(--warm);padding:66px 0;text-align:center}
+.warm-cta h2{margin-bottom:10px}
+.warm-cta-lead{font-size:16.5px;color:var(--ink-2);max-width:54ch;margin:0 auto 24px;line-height:1.6}
+.cta-mail-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;margin-bottom:22px}
+
+.draft-card{
+  max-width:560px;margin:0 auto 18px;text-align:left;
+  background:var(--ivory);border:var(--border);border-radius:8px;
+  box-shadow:4px 4px 0 var(--ink);overflow:hidden;
+}
+.draft-head{
+  padding:9px 14px;background:var(--bone);border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  font-size:12px;color:var(--ink-2);
+}
+.draft-head strong{color:var(--ink);font-weight:600}
+.draft-copy-btn{
+  padding:4px 10px;border:var(--border);border-radius:4px;background:var(--ivory);
+  font-size:11.5px;font-weight:600;color:var(--ink);flex:none;
+  transition:background .12s;
+}
+.draft-copy-btn:hover{background:var(--warm)}
+.draft-body{padding:12px 14px;font-size:13.5px;line-height:1.7;color:var(--ink)}
+.draft-body div{display:flex;gap:8px}
+.draft-body span.d-num{color:var(--vermilion);font-weight:700;flex:none}
+.draft-sign{
+  padding:8px 14px;border-top:1px dashed var(--line);font-size:12.5px;
+  color:var(--ink-2);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.draft-sign b{font-weight:600;color:var(--ink)}
+
+.warm-cta-sub{font-size:13px;font-weight:600;color:var(--ink-2)}
+
+/* BAND 12B: Oddit 3-Row Alternating Ribbon */
+.ribbon-band{border-top:var(--border);border-bottom:var(--border);background:var(--ivory);overflow:hidden}
+.rb-row{padding:13px 0;border-bottom:1px solid var(--line);overflow:hidden}
+.rb-row:last-child{border-bottom:0}
+.rb-track{display:flex;width:max-content;gap:36px;animation:marquee 32s linear infinite}
+.rb-rev{animation:marqueeRev 36s linear infinite}
+.ribbon-band:hover .rb-track{animation-play-state:paused}
+.rb-item{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font:400 23px/1.1 var(--serif)}
+:lang(zh-CN) .rb-item{font-size:19px}
+.rb-dot{color:var(--vermilion);font-style:normal;font-size:14px}
+
+/* BAND 12C: Exact Oddit Split Footer */
+footer{background:var(--bone)}
+.ft-grid{display:grid;grid-template-columns:340px 1fr;min-height:320px}
+.ft-left{padding:44px 36px 36px 0;border-right:var(--border);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.ft-left p{font-size:14px;color:var(--ink-2);line-height:1.55;margin:12px 0 0}
+.ft-mail-box{margin-top:14px;padding:11px 14px;border:var(--border);border-radius:6px;background:var(--ivory);font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ft-copy-mini{font-size:12px;font-weight:700;color:var(--vermilion);text-decoration:underline;min-height:32px;flex:none}
+.ft-right{padding:44px 0 36px 48px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.ft-statement{font:400 clamp(25px,2.6vw,36px)/1.2 var(--serif);max-width:28ch;margin:0}
+:lang(zh-CN) .ft-statement{font-size:clamp(21px,2.1vw,28px);line-height:1.38;max-width:30ch}
+.ft-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-top:22px;border-top:1px solid var(--line)}
+.ft-col h4{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--vermilion);margin:0 0 10px}
+.ft-col a{display:block;font-size:14px;color:var(--ink-2);padding:3px 0}
+.ft-col a:hover{color:var(--ink);text-decoration:underline}
+.ft-legal{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* Responsive */
+@media(max-width:1180px){
+  .compact-grid{grid-template-columns:repeat(5, 1fr)}
+  .cat-strip{grid-template-columns:repeat(2,1fr)}
+  .cs-all{grid-column:1 / -1;height:46px;flex-direction:row;gap:8px}
+  .snap-grid{grid-template-columns:repeat(3,1fr);row-gap:26px}
+  .rules-4{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:960px){
+  .pill-nav{display:none}
+  .pill-nav.open{display:flex;flex-direction:column;gap:14px;position:absolute;top:72px;left:16px;right:16px;border-radius:12px;padding:20px;box-shadow:5px 5px 0 var(--ink)}
+  .menu-btn{display:inline-flex;align-items:center}
+  .hero-grid,.bento-grid,.b-full,.micro-grid,.mission-grid,.ft-grid,.slice-grid{grid-template-columns:1fr}
+  .slice-item{border-right:0;padding-right:0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .slice-item:last-child{border-bottom:0;padding-bottom:0}
+  .ba-pair-wrap{grid-template-columns:1fr;gap:18px}
+  .ba-arrow-mid{flex-direction:row;margin:0 auto;padding:8px 18px}
+  .diff-table{grid-template-columns:repeat(2,1fr)}
+  .ft-left{padding:36px 0 24px;border-right:0;border-bottom:var(--border)}
+  .ft-right{padding:28px 0 36px}
+}
+@media(max-width:680px){
+  :root{--wrap:calc(100% - 28px)}
+  section[id]{scroll-margin-top:76px}
+  .hdr-in{height:64px;gap:10px}
+  .logo{font-size:26px}
+  .hdr-right .btn{display:none}
+  .hero{padding:34px 0 44px}
+  .hero-lead{font-size:16px}
+  .slice-item{flex-direction:column;gap:4px}
+  .hs-collage,.mission-visual,.b-img-pair,.cat-strip,.rules-4,.diff-table{grid-template-columns:1fr}
+  .hs-card img{height:206px}
+  .phone-frame{max-width:100%}
+  /* Mobile Original / Redesign single-phone switch */
+  .mob-view-sw{display:inline-flex}
+  .ba-arrow-mid{display:none}
+  .ba-pair-wrap[data-mob-view="after"] .phone-col[data-side="before"]{display:none}
+  .ba-pair-wrap[data-mob-view="before"] .phone-col[data-side="after"]{display:none}
+  .snap-grid{grid-template-columns:1fr;row-gap:24px}
+  .compact-grid{grid-template-columns:repeat(2,1fr)}
+  /* In-place expand for tapped tile on mobile */
+  .pc.mob-open{grid-column:1 / -1;background:var(--warm);box-shadow:inset 0 0 0 1.5px var(--ink);padding:11px 12px}
+  .pc.mob-open .pc-name{white-space:normal}
+  .pc.mob-open .pc-inline{
+    display:block;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);
+    font-size:12px;line-height:1.45;color:var(--ink);
+  }
+  .pc-inline-cat{color:var(--muted);font-weight:600;display:block;margin-bottom:2px;font-size:11.5px}
+  .pc-inline-close{display:block;margin-top:4px;font-size:11px;color:var(--vermilion);font-weight:600}
+  .proof-label{font-size:11.5px;left:14px;right:14px;justify-content:center}
+  .hang-tag{right:14px}
+  .ft-cols{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .mq-track,.rb-track{animation:none}
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<!-- Top Strip -->
+<div class="topbar">
+  <span class="en">1-on-1 Shopify storefront &amp; conversion design — direct with founder Runqi.</span>
+  <span class="zh">独立品牌店铺体验与转化设计 · 创始人一对一直接对接。</span>
+  <a href="#contact"><span class="en">Email Runqi ↗</span><span class="zh">写信聊聊 ↗</span></a>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="hdr-in">
+    <a class="logo" href="#top">SLATE</a>
+    <nav class="pill-nav" id="nav">
+      <a href="#compare"><span class="en">Before &amp; After</span><span class="zh">改前改后</span></a>
+      <a href="#services"><span class="en">What We Do</span><span class="zh">我们做什么</span></a>
+      <a href="#partners"><span class="en">Track Record</span><span class="zh">实战履历</span></a>
+      <a href="#edge"><span class="en">Our Edge</span><span class="zh">我们的底气</span></a>
+    </nav>
+    <div class="hdr-right">
+      <div class="lang-sw">
+        <button id="btn-en" aria-pressed="false">EN</button>/<button id="btn-zh" aria-pressed="true">中文</button>
+      </div>
+      <a class="btn btn-primary" href="#contact"><span class="en">Email Runqi ↗</span><span class="zh">写信聊聊 ↗</span></a>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false"><span class="en">Menu</span><span class="zh">菜单</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">
+        <span class="en">SLATE STUDIO · STOREFRONT &amp; CONVERSION DESIGN</span>
+        <span class="zh">SLATE STUDIO · 独立品牌店铺体验与转化设计</span>
+      </div>
+      <h1>
+        <span class="en">A Sharper Storefront For The Traffic <em>You Paid For.</em></span>
+        <span class="zh">点击，是你买来的。<br>接下来的三秒，<br>我们让它<em>算数。</em></span>
+      </h1>
+      <p class="hero-lead">
+        <span class="en">1-on-1 product page and mobile checkout design for independent consumer brands — so the traffic you paid for lands on a page built to earn the order.</span>
+        <span class="zh">为独立消费品牌重塑商品页与手机下单体验——让你买来的流量，落在配得上它的页面上。</span>
+      </p>
+      <div class="hero-acts">
+        <a class="btn btn-primary" href="#compare"><span class="en">See Before &amp; After ↓</span><span class="zh">看改前改后 ↓</span></a>
+        <a class="btn btn-ivory" href="#partners"><span class="en">See Track Record</span><span class="zh">看实战履历</span></a>
+      </div>
+      <div class="hero-note">
+        <span class="en">No forms or pitch decks — a short email is enough to start.</span>
+        <span class="zh">不必填表，也不必准备方案，一封简短的邮件就可以开始。</span>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <div class="hs-bar">
+        <span><span class="en">Selected Craft · Brand &amp; Product</span><span class="zh">视觉质感 · 品牌与商品呈现</span></span>
+        <span class="hs-dots"><i></i><i></i><i></i></span>
+      </div>
+      <div class="hs-collage">
+        <div class="hs-card">
+          <img src="assets/specimen-trouser.jpg" alt="Outdoor field trouser on wooden deck" width="900" height="1200" fetchpriority="high">
+          <div class="hs-cap">
+            <strong><span class="en">Apparel &amp; Fit</span><span class="zh">服饰与上身场景</span></strong>
+            <span><span class="en">Clarity first</span><span class="zh">一目了然</span></span>
+          </div>
+        </div>
+        <div class="hs-right">
+          <div class="hs-mini">
+            <img src="assets/studio-craft.jpg" alt="Handcrafted black ceramic vessel and folded fabric" width="1200" height="675">
+          </div>
+          <div class="hs-stat">
+            <b>50+</b>
+            <p>
+              <span class="en">Retail brands and source factories we have worked directly with across CNY 1M–3M/yr scale.</span>
+              <span class="zh">一线参与过的零售品牌与源头工厂，均跑出百万级年销规模。</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Proof Strip (Concrete highlights instead of repetitive revenue tags) -->
+<section class="proof-band" aria-label="Selected brands and factories">
+  <div class="proof-label">
+    <i>✦</i>
+    <span class="en">50 Brands Shown · 50+ Hands-On Projects</span>
+    <span class="zh">展示 50 家 · 一线参与过的 50+ 零售品牌与源头工厂</span>
+  </div>
+  <div class="mq-wrap"><div class="mq-track">
+    <div class="mq-item"><span class="mq-brand"><span class="en">Yulin Pet</span><span class="zh">羽林电商</span></span><span class="mq-metric"><span class="en">100+ bird-care SKUs</span><span class="zh">100+ 垂直鸟宠单品</span></span></div>
+    <div class="mq-item"><span class="mq-brand"><span class="en">Nixi Pottery</span><span class="zh">尼西黑陶</span></span><span class="mq-metric"><span class="en">300k+ craft followers</span><span class="zh">30万+ 非遗工艺粉</span></span></div>
+    <div class="mq-item"><span class="mq-brand"><span class="en">Xuanli Sports</span><span class="zh">扬州炫力</span></span><span class="mq-metric"><span class="en">500k+ braces/yr</span><span class="zh">年出 50万件护具</span></span></div>
+    <div class="mq-item"><span class="mq-brand"><span class="en">Boxuan Fitness</span><span class="zh">永康博轩</span></span><span class="mq-metric"><span class="en">100k+ home units/yr</span><span class="zh">年出 10万件健身器材</span></span></div>
+    <div class="mq-item"><span class="mq-brand"><span class="en">Shanshan Snacks</span><span class="zh">珊珊锅巴</span></span><span class="mq-metric"><span class="en">3,000 m² workshop</span><span class="zh">3000㎡ 自建厂房</span></span></div>
+    <div class="mq-item"><span class="mq-brand"><span class="en">Baomei Plants</span><span class="zh">宝妹多肉</span></span><span class="mq-metric"><span class="en">54k live orders/yr</span><span class="zh">年发 5.4万单多肉</span></span></div>
+    <div class="mq-item"><span class="mq-brand"><span class="en">Miaojinying Pet</span><span class="zh">喵金莹宠物</span></span><span class="mq-metric"><span class="en">600k pet units yr 1</span><span class="zh">首年出货 60万件</span></span></div>
+    <div class="mq-item"><span class="mq-brand"><span class="en">Jirun Pack</span><span class="zh">集润包装</span></span><span class="mq-metric"><span class="en">5M gift boxes/yr</span><span class="zh">年出 500万只礼盒</span></span></div>
+    <div class="mq-item"><span class="mq-brand"><span class="en">Kunan Apparel</span><span class="zh">坤安贸易</span></span><span class="mq-metric"><span class="en">1,500–2,000 orders/day</span><span class="zh">日发 1500–2000单</span></span></div>
+    <div class="mq-item"><span class="mq-brand"><span class="en">Lanlong Auto</span><span class="zh">蓝龙车品</span></span><span class="mq-metric"><span class="en">350k auto parts/yr</span><span class="zh">年出 35万件车品</span></span></div>
+    <div class="mq-item"><span class="mq-brand"><span class="en">Yulin Pet</span><span class="zh">羽林电商</span></span><span class="mq-metric"><span class="en">100+ bird-care SKUs</span><span class="zh">100+ 垂直鸟宠单品</span></span></div>
+    <div class="mq-item"><span class="mq-brand"><span class="en">Nixi Pottery</span><span class="zh">尼西黑陶</span></span><span class="mq-metric"><span class="en">300k+ craft followers</span><span class="zh">30万+ 非遗工艺粉</span></span></div>
+    <div class="mq-item"><span class="mq-brand"><span class="en">Xuanli Sports</span><span class="zh">扬州炫力</span></span><span class="mq-metric"><span class="en">500k+ braces/yr</span><span class="zh">年出 50万件护具</span></span></div>
+    <div class="mq-item"><span class="mq-brand"><span class="en">Boxuan Fitness</span><span class="zh">永康博轩</span></span><span class="mq-metric"><span class="en">100k+ home units/yr</span><span class="zh">年出 10万件健身器材</span></span></div>
+    <div class="mq-item"><span class="mq-brand"><span class="en">Shanshan Snacks</span><span class="zh">珊珊锅巴</span></span><span class="mq-metric"><span class="en">3,000 m² workshop</span><span class="zh">3000㎡ 自建厂房</span></span></div>
+    <div class="mq-item"><span class="mq-brand"><span class="en">Baomei Plants</span><span class="zh">宝妹多肉</span></span><span class="mq-metric"><span class="en">54k live orders/yr</span><span class="zh">年发 5.4万单多肉</span></span></div>
+    <div class="mq-item"><span class="mq-brand"><span class="en">Miaojinying Pet</span><span class="zh">喵金莹宠物</span></span><span class="mq-metric"><span class="en">600k pet units yr 1</span><span class="zh">首年出货 60万件</span></span></div>
+    <div class="mq-item"><span class="mq-brand"><span class="en">Jirun Pack</span><span class="zh">集润包装</span></span><span class="mq-metric"><span class="en">5M gift boxes/yr</span><span class="zh">年出 500万只礼盒</span></span></div>
+    <div class="mq-item"><span class="mq-brand"><span class="en">Kunan Apparel</span><span class="zh">坤安贸易</span></span><span class="mq-metric"><span class="en">1,500–2,000 orders/day</span><span class="zh">日发 1500–2000单</span></span></div>
+    <div class="mq-item"><span class="mq-brand"><span class="en">Lanlong Auto</span><span class="zh">蓝龙车品</span></span><span class="mq-metric"><span class="en">350k auto parts/yr</span><span class="zh">年出 35万件车品</span></span></div>
+  </div></div>
+  <div class="hang-tag">
+    <span class="en">20 Retail Brands · 30 Source Factories</span>
+    <span class="zh">20 家零售品牌 · 30 家源头工厂</span>
+  </div>
+</section>
+
+<!-- Before & After Showcase -->
+<section class="ba-sec" id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="en">BEFORE &amp; AFTER · TWO MOBILE STUDIES</span><span class="zh">改前与改后 · 移动端体验重塑</span></div>
+      <h2>
+        <span class="en">Clearer Story. Real Proof. Calm Policies. Effortless Checkout.</span>
+        <span class="zh">同样的商品，换一种讲法，路就顺了。</span>
+      </h2>
+      <p class="sec-sub">
+        <span class="en">Shoppers decide in seconds on a phone. Left: the original mobile page. Right: SLATE’s reimagined storefront concept (select 1–4 below to compare).</span>
+        <span class="zh">顾客在手机上只停留几秒。左屏是页面原有排法，右屏是我们重塑后的商品页体验（点选下方 1–4 可对照两侧）。</span>
+      </p>
+    </div>
+
+    <!-- Top slide switcher (keeps slide controls accessible on mobile too) -->
+    <div class="ba-top-bar">
+      <div class="ba-controls ba-controls-top">
+        <button class="ba-arrow" data-slide-prev aria-label="Previous comparison">←</button>
+        <div class="ba-ind" data-slide-ind>
+          <span class="en">01 / 02 · RigStrips (US Store Study)</span>
+          <span class="zh">01 / 02 · RigStrips（美国店铺研究）</span>
+        </div>
+        <button class="ba-arrow" data-slide-next aria-label="Next comparison">→</button>
+      </div>
+    </div>
+
+    <!-- Mobile-only Original / Redesign switch above one phone -->
+    <div class="mob-view-sw" role="group" aria-label="Switch Original or Redesign view">
+      <button type="button" data-mob-btn="before" aria-pressed="false"><span class="en">Original</span><span class="zh">看改前</span></button>
+      <button type="button" data-mob-btn="after" aria-pressed="true"><span class="en">Redesign</span><span class="zh">看改后</span></button>
+    </div>
+
+    <!-- Slide 1: RigStrips -->
+    <div id="slide-1">
+      <div class="ba-pair-wrap" data-mob-view="after">
+        <div class="phone-col" data-side="before">
+          <span class="phone-pill pill-before"><span class="en">Original · Captured Dec 2026</span><span class="zh">改前 · 页面原样</span></span>
+          <div class="phone-frame before-frame">
+            <div class="before-canvas">
+              <div class="before-stage">
+                <img class="phone-raw" src="assets/study01-asfound.png" alt="RigStrips original mobile page with promo bar overlapping the lower purchase area" loading="lazy">
+                <div class="ann-box ann-1" data-hl="s1-1"><span class="ann-pin">1</span></div>
+                <div class="ann-box ann-2" data-hl="s1-2"><span class="ann-pin">2</span></div>
+                <div class="ann-box ann-3" data-hl="s1-3"><span class="ann-pin">3</span></div>
+                <div class="ann-box ann-4" data-hl="s1-4"><span class="ann-pin">4</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ba-arrow-mid">
+          <b>→</b>
+          <span><span class="en">4 Refinements</span><span class="zh">四处改动</span></span>
+        </div>
+
+        <div class="phone-col" data-side="after">
+          <span class="phone-pill pill-after"><span class="en">Concept · SLATE Redesign</span><span class="zh">改后 · SLATE 重塑概念</span></span>
+          <div class="phone-frame after-frame">
+            <div class="re-ui">
+              <div class="re-nav">
+                <span>RIGSTRIPS</span>
+                <span id="rig-bag-cnt"><span class="en">Bag (0)</span><span class="zh">购物袋 (0)</span></span>
+              </div>
+              <div class="re-hero re-zone" data-hl="s1-1">
+                <img class="re-hero-img" id="rig-main-img" src="assets/study01-product.png" alt="RigStrip suction cup locking gear rack with keys" loading="lazy">
+                <span class="re-hero-tag"><span class="en">LOCKING SUCTION MOUNT · KEYS INCLUDED</span><span class="zh">带锁真空吸盘 · 随附钥匙</span></span>
+                <div class="re-inset" id="rig-inset" title="Lock & suction pump detail">
+                  <img src="assets/study01-mount-crop.png" alt="RigStrip keyed lock and suction cup detail" loading="lazy">
+                </div>
+              </div>
+              <div class="re-thumbs" id="rig-thumbs">
+                <button class="re-thumb" data-src="assets/study01-product.png" data-mode="contain" data-inset="show" aria-pressed="true"><span class="en">Product View</span><span class="zh">实物全貌</span></button>
+                <button class="re-thumb" data-src="assets/study01-mount-crop.png" data-mode="cover" data-inset="hide" aria-pressed="false"><span class="en">Mount Detail</span><span class="zh">锁扣与吸盘</span></button>
+              </div>
+              <div class="re-body">
+                <div>
+                  <div class="re-title-row">
+                    <div class="re-title">RigStrip | Suction Cup</div>
+                    <div class="re-price" id="rig-price">$89.95</div>
+                  </div>
+                  <p class="re-desc"><span class="en">Keyed suction mount that holds rods and skis on smooth glass or vehicle panels.</span><span class="zh">带锁真空吸盘挂架，稳固吸附于平滑车窗与车身，随手固定钓竿与雪板。</span></p>
+                </div>
+
+                <div class="re-review-card re-zone" data-hl="s1-2">
+                  <div class="re-rev-top">
+                    <span class="re-rev-stars">★★★★★ 4.9 out of 5</span>
+                    <span class="re-rev-badge"><span class="en">Read reviews</span><span class="zh">查看评价</span></span>
+                  </div>
+                  <p class="re-rev-quote">
+                    <span class="en">4.9 out of 5 · Read reviews — surface verified owner notes on grip and paint safety right below the headline.</span>
+                    <span class="zh">原页面评分 4.9 / 5 · 查看评价——把真实买家的稳固度与车漆保护反馈前置到标题下方。</span>
+                  </p>
+                </div>
+
+                <div class="re-trust-bar re-zone" data-hl="s1-3">
+                  <span>✓ <span class="en">Shipping &amp; returns</span><span class="zh">配送与退换</span></span>
+                  <span>✓ <span class="en">Keyed lock</span><span class="zh">含锁扣钥匙</span></span>
+                  <span>✓ <span class="en">Surface fit</span><span class="zh">适用表面</span></span>
+                </div>
+
+                <div class="re-bundles" id="rig-packs">
+                  <button class="re-bopt" data-price="$89.95" data-qty="1" aria-pressed="true">
+                    <strong><span class="en">Qty 1 · $89.95</span><span class="zh">1 只 · $89.95</span></strong>
+                    <span><span class="en">Single strip</span><span class="zh">单只装</span></span>
+                  </button>
+                  <button class="re-bopt" data-price="$179.90" data-qty="2" aria-pressed="false">
+                    <strong><span class="en">Qty 2 · $179.90</span><span class="zh">2 只 · $179.90</span></strong>
+                    <span><span class="en">$89.95 each</span><span class="zh">双只 · $89.95/只</span></span>
+                  </button>
+                </div>
+
+                <div class="re-cta-wrap re-zone" data-hl="s1-4">
+                  <div class="re-offer-line"><span class="en">Get 15% off</span><span class="zh">领 15% 优惠 · 不遮挡加购键</span></div>
+                  <button class="re-cta" id="rig-add"><span class="en">Add to Cart · $89.95</span><span class="zh">加入购物袋 · $89.95</span></button>
+                  <div class="re-toast" id="rig-toast" role="status"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="diff-table">
+        <button type="button" class="diff-card" data-hl-trigger="s1-1">
+          <div class="diff-head"><span class="diff-num">1</span><span class="en">Hardware Clarity</span><span class="zh">看清本体与锁扣</span></div>
+          <p class="diff-before"><span class="en">Before: Single cutout fills the fold with empty white space around it.</span><span class="zh">改前：单张白底图占去大半屏，细节与结构交代偏少。</span></p>
+          <p class="diff-after"><span class="en">After: Full RigStrip paired with a lock-and-mount close-up and quick toggle.</span><span class="zh">改后：挂架全貌配锁扣吸盘近景，两视角顺手切换不重复。</span></p>
+        </button>
+        <button type="button" class="diff-card" data-hl-trigger="s1-2">
+          <div class="diff-head"><span class="diff-num">2</span><span class="en">Review Placement</span><span class="zh">口碑入口前置</span></div>
+          <p class="diff-before"><span class="en">Before: Only a bare 4.9 rating link with no context next to the pitch.</span><span class="zh">改前：只有一行干巴巴的 4.9 评分链接，看不出买家在意什么。</span></p>
+          <p class="diff-after"><span class="en">After: Brings “4.9 out of 5 · Read reviews” into a calm proof slot below the title.</span><span class="zh">改后：把“4.9 / 5 · 查看评价”做成清晰卡片，紧接卖点下方。</span></p>
+        </button>
+        <button type="button" class="diff-card" data-hl-trigger="s1-3">
+          <div class="diff-head"><span class="diff-num">3</span><span class="en">Key Buying Info</span><span class="zh">关键顾虑前置</span></div>
+          <p class="diff-before"><span class="en">Before: Shipping, returns, and surface fit sit further down the page.</span><span class="zh">改前：配送退换、锁具配件与适用表面藏在下方，新客需要自己找。</span></p>
+          <p class="diff-after"><span class="en">After: Shipping &amp; returns, keyed lock, and surface fit sit right above quantity.</span><span class="zh">改后：配送退换、含锁钥匙与适用表面一字排开在选数量上方。</span></p>
+        </button>
+        <button type="button" class="diff-card" data-hl-trigger="s1-4">
+          <div class="diff-head"><span class="diff-num">4</span><span class="en">Unblocked Checkout</span><span class="zh">加购不再被挡</span></div>
+          <p class="diff-before"><span class="en">Before: The orange “Get 15% off” bar sits right over the lower purchase buttons.</span><span class="zh">改前：底部橙色 15% 优惠条直接压住购买按钮，打断下单动作。</span></p>
+          <p class="diff-after"><span class="en">After: “Get 15% off” rests quietly above quantity and a clear Add to Cart button.</span><span class="zh">改后：15% 优惠收成轻提示放在上方，数量与加购键一目了然。</span></p>
+        </button>
+      </div>
+    </div>
+
+    <!-- Slide 2: Apparel Specimen -->
+    <div id="slide-2" hidden>
+      <div class="ba-pair-wrap" data-mob-view="after">
+        <div class="phone-col" data-side="before">
+          <span class="phone-pill pill-before"><span class="en">Typical template · Studio illustration</span><span class="zh">常见模板排法 · 版式示意</span></span>
+          <div class="phone-frame before-frame">
+            <div class="old-ui">
+              <div class="old-nav">
+                <span>OUTDOOR CO.</span>
+                <span class="old-icons" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                </span>
+              </div>
+              <div class="old-img old-zone" data-hl="s2-1">
+                <img src="assets/specimen-trouser.jpg" alt="Standard template crop of field trouser" loading="lazy">
+              </div>
+              <div class="old-body">
+                <div>
+                  <div class="old-title"><span class="en">Field Trouser</span><span class="zh">野外长裤</span></div>
+                  <div class="old-price-row">
+                    <span class="old-price">$148</span>
+                    <span class="old-ship"><span class="en">Size 28–34</span><span class="zh">尺码 28–34</span></span>
+                  </div>
+                  <div class="old-sku old-zone" data-hl="s2-2"><span class="en">SKU FT-OLV-01 · 98% Cotton, 2% Elastane · Cold wash · See chart below</span><span class="zh">货号 FT-OLV-01 · 98% 棉 2% 氨纶 · 冷水机洗 · 尺码见底部</span></div>
+                </div>
+                <div class="old-policy-muted old-zone" data-hl="s2-3"><span class="en">Shipping &amp; exchange calculated at checkout</span><span class="zh">运费与换码规则请至结账页查看</span></div>
+                <div class="old-stack old-zone" data-hl="s2-4">
+                  <button class="old-btn" disabled><span class="en">Add to Bag</span><span class="zh">加入购物袋</span></button>
+                  <div class="old-promo"><span class="en">Get 15% off your first order →</span><span class="zh">首单立减 15% · 立即领取 →</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ba-arrow-mid">
+          <b>→</b>
+          <span><span class="en">4 Refinements</span><span class="zh">四处改动</span></span>
+        </div>
+
+        <div class="phone-col" data-side="after">
+          <span class="phone-pill pill-after"><span class="en">Revised · SLATE Specimen</span><span class="zh">改后 · SLATE 样张</span></span>
+          <div class="phone-frame after-frame">
+            <div class="re-ui">
+              <div class="re-nav"><span>OUTDOOR CO.</span><span id="app-bag-cnt"><span class="en">Bag (0)</span><span class="zh">购物袋 (0)</span></span></div>
+              <div class="re-hero dark-bg re-zone" data-hl="s2-1">
+                <img class="re-hero-img cover-mode" src="assets/specimen-trouser.jpg" alt="Olive field trouser worn outdoors" style="object-position:center 35%" loading="lazy">
+                <span class="re-hero-tag"><span class="en">DRY-WAXED COTTON · 380GSM</span><span class="zh">380g 干蜡棉 · 耐磨挺括</span></span>
+                <div class="re-inset" title="Fabric weave and seam detail">
+                  <img src="assets/trouser-fabric-crop.jpg" alt="Olive twill fabric weave close-up" loading="lazy">
+                </div>
+              </div>
+              <div class="re-body">
+                <div>
+                  <div class="re-title-row">
+                    <div class="re-title"><span class="en">Field Trouser</span><span class="zh">野外长裤 Field Trouser</span></div>
+                    <div class="re-price">$148</div>
+                  </div>
+                  <p class="re-desc"><span class="en">Tailored with room through the knee for long trails.</span><span class="zh">膝盖处多留一分余量，迈步、蹲下都利落自在。</span></p>
+                </div>
+                <div class="re-review-card re-zone" data-hl="s2-2">
+                  <div class="re-rev-top">
+                    <span class="re-rev-stars">★★★★★ 4.9 (312)</span>
+                    <span class="re-rev-badge"><span class="en">Fit: True to size</span><span class="zh">版型：尺码标准</span></span>
+                  </div>
+                  <p class="re-rev-quote"><span class="en">“Ordered my usual 32 — structured cloth, comfortable right out of the box.”</span><span class="zh">“按平时尺码选了 32，腰围合身，面料厚实又不僵硬。”</span></p>
+                </div>
+                <div class="re-trust-bar re-zone" data-hl="s2-3">
+                  <span>✓ <span class="en">Ships in 2d</span><span class="zh">2 天发货</span></span>
+                  <span>✓ <span class="en">30-day exchange</span><span class="zh">30 天换码</span></span>
+                  <span>✓ <span class="en">Easy returns</span><span class="zh">轻松退换</span></span>
+                </div>
+                <div class="re-fit-anchor re-zone" data-hl="s2-2">
+                  <span class="en">Model 6'1" / 185 cm wears 32 · true to size</span>
+                  <span class="zh">模特 185 cm 穿 32 码 · 尺码标准</span>
+                </div>
+                <div class="re-zone" data-hl="s2-4">
+                  <div class="re-size-lbl">
+                    <span><span class="en">Waist (in)</span><span class="zh">腰围（英寸）</span></span>
+                    <span><span class="en">In-stock</span><span class="zh">现货可发</span></span>
+                  </div>
+                  <div class="mob-sizes" id="app-sizes">
+                    <button aria-pressed="false">28</button><button aria-pressed="false">30</button><button aria-pressed="true">32</button><button aria-pressed="false">34</button>
+                  </div>
+                </div>
+                <div class="re-zone" data-hl="s2-4">
+                  <button class="re-cta" id="app-add"><span class="en">Add Waist 32 · $148</span><span class="zh">加入购物袋 · 32 码 · $148</span></button>
+                  <div class="re-toast" id="app-toast" role="status"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="diff-table">
+        <button type="button" class="diff-card" data-hl-trigger="s2-1">
+          <div class="diff-head"><span class="diff-num">1</span><span class="en">Full Silhouette</span><span class="zh">场景与面料特写</span></div>
+          <p class="diff-before"><span class="en">Before: Standard crop hides cloth weight and seam texture.</span><span class="zh">改前：常规单图看不出面料克重与纹理质感。</span></p>
+          <p class="diff-after"><span class="en">After: Full outdoor stance plus a 380gsm fabric close-up inset.</span><span class="zh">改后：上身实景配 380g 干蜡棉近景，一眼看懂厚实感。</span></p>
+        </button>
+        <button type="button" class="diff-card" data-hl-trigger="s2-2">
+          <div class="diff-head"><span class="diff-num">2</span><span class="en">Fit Feedback</span><span class="zh">先答合不合身</span></div>
+          <p class="diff-before"><span class="en">Before: Bare SKU and wash code leave buyers guessing their size.</span><span class="zh">改前：只列货号与洗标，买裤子最怕的合身问题没人答。</span></p>
+          <p class="diff-after"><span class="en">After: Fit review plus model height anchor right above size selection.</span><span class="zh">改后：真实尺码反馈加模特身高参照，直接放在选码上方。</span></p>
+        </button>
+        <button type="button" class="diff-card" data-hl-trigger="s2-3">
+          <div class="diff-head"><span class="diff-num">3</span><span class="en">Exchange Terms</span><span class="zh">发货换码前置</span></div>
+          <p class="diff-before"><span class="en">Before: Shipping and exchange policies are deferred to checkout.</span><span class="zh">改前：发货时效与换码政策藏到结账页，新客容易犹豫。</span></p>
+          <p class="diff-after"><span class="en">After: 2-day dispatch, 30-day exchange, and returns sit in one clean row.</span><span class="zh">改后：2 天发货、30 天换码与轻松退换单行齐平，买得踏实。</span></p>
+        </button>
+        <button type="button" class="diff-card" data-hl-trigger="s2-4">
+          <div class="diff-head"><span class="diff-num">4</span><span class="en">Selected Waist</span><span class="zh">促销不压加购键</span></div>
+          <p class="diff-before"><span class="en">Before: Promo overlay blocks the Add to Bag button and hides the waist unit.</span><span class="zh">改前：促销浮条直接压住加购键，尺码单位也没有标明。</span></p>
+          <p class="diff-after"><span class="en">After: Labeled Waist (in) buttons sync live into an unobstructed CTA.</span><span class="zh">改后：标清腰围（英寸），选中码数实时同步进清晰的加购按钮。</span></p>
+        </button>
+      </div>
+    </div>
+
+    <div class="ba-controls">
+      <button class="ba-arrow" id="prev-slide" data-slide-prev aria-label="Previous comparison">←</button>
+      <div class="ba-ind" id="slide-ind" data-slide-ind>
+        <span class="en">01 / 02 · RigStrips (US Store Study)</span>
+        <span class="zh">01 / 02 · RigStrips（美国店铺研究）</span>
+      </div>
+      <button class="ba-arrow" id="next-slide" data-slide-next aria-label="Next comparison">→</button>
+    </div>
+    <p class="ba-foot">
+      <span class="en">Study 01 is an independent concept based on a public mobile page (Dec 2026); SLATE is unaffiliated with RigStrips. Study 02 is a studio specimen. Policy and review slots are illustrative layouts.</span>
+      <span class="zh">研究 01 是基于 2026 年 12 月公开手机页面所做的独立概念重塑，非客户委托；研究 02 为工作室样张。评价与政策槽位为版式示意，页内交互不会产生订单。</span>
+    </p>
+  </div>
+</section>
+
+<!-- Selected Merchant Proof Strip -->
+<div class="slice-band">
+  <div class="wrap slice-grid">
+    <div class="slice-item">
+      <strong class="slice-brand"><span class="en">Kunan Apparel</span><span class="zh">贵港坤安</span></strong>
+      <span class="slice-txt"><span class="en">1,500–2,000 daily orders · ~CNY 3.0M/yr casual &amp; kids apparel.</span><span class="zh">日发 1500–2000 单休闲童装，年销约 300 万。</span></span>
+    </div>
+    <div class="slice-item">
+      <strong class="slice-brand"><span class="en">Boxuan Fitness</span><span class="zh">永康博轩</span></strong>
+      <span class="slice-txt"><span class="en">100,000+ home fitness units shipped · CNY 3.0M/yr source factory.</span><span class="zh">源头健身器材年出货 10 万余件，年销 300 万。</span></span>
+    </div>
+    <div class="slice-item">
+      <strong class="slice-brand"><span class="en">Haibin Pet</span><span class="zh">吴海斌鸟宠</span></strong>
+      <span class="slice-txt"><span class="en">Bamboo bird-care line across cages, lighting &amp; feed · CNY 1.0M+/yr.</span><span class="zh">竹木工艺做全鸟宠产品线，细分品类破百万。</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- What We Do -->
+<section class="bento-sec" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="en">WHAT WE DO</span><span class="zh">我们做什么</span></div>
+      <h2>
+        <span class="en">Focused Craft On The Pages That Decide The Order.</span>
+        <span class="zh">顾客会犹豫的那几步，我们逐一重做。</span>
+      </h2>
+      <div class="tags-row">
+        <span><span class="en">Product Pages</span><span class="zh">商品详情页</span></span>
+        <span><span class="en">Mobile Purchase Path</span><span class="zh">移动端下单路径</span></span>
+        <span><span class="en">1-on-1 Dedicated Build</span><span class="zh">一对一专项合作</span></span>
+      </div>
+    </div>
+
+    <div class="bento-grid">
+      <div class="b-card b-plaster">
+        <div class="b-img"><img src="assets/light-apparel.jpg" alt="Heavyweight woven apparel hardware close-up" loading="lazy"></div>
+        <div>
+          <div class="b-kicker"><span class="en">01 · STOREFRONT REDESIGN</span><span class="zh">01 · 商品页重塑</span></div>
+          <h3><span class="en">Rebuild Your Core Product Page</span><span class="zh">重塑主力商品页</span></h3>
+          <p>
+            <span class="en">Turn plain product shots, buried policies, and scattered text into a clear page built around how shoppers decide.</span>
+            <span class="zh">把平淡的陈列、藏在页脚的政策与松散的层级，重新整理成一页清晰、耐看且容易下单的商品页。</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="b-card b-sage">
+        <div class="b-img-pair">
+          <div class="b-img"><img src="assets/study01-asfound.png" alt="Mobile checkout friction study" style="object-position:bottom center" loading="lazy"></div>
+          <div class="b-img"><img src="assets/case-3c.jpg" alt="Clean editorial hardware product presentation" loading="lazy"></div>
+        </div>
+        <div>
+          <div class="b-kicker"><span class="en">02 · MOBILE CONVERSION FIX</span><span class="zh">02 · 移动端体验优化</span></div>
+          <h3><span class="en">Clear Real Buying Friction</span><span class="zh">扫清手机端下单阻力</span></h3>
+          <p>
+            <span class="en">Tested across real iPhone and Android viewports — resolving overlapping bars, variant scroll jumps, and missing trust cues.</span>
+            <span class="zh">按苹果与安卓真实手机屏幕逐项排查，理顺挡住按钮的弹层、选码跳屏与缺席的关键信任信息。</span>
+          </p>
+        </div>
+        <div class="b-quote-bar">
+          <span><span class="en">iPhone &amp; Android viewport verified</span><span class="zh">苹果与安卓双端实测</span></span>
+          <a href="#contact" style="text-decoration:underline;color:var(--vermilion)"><span class="en">Ask via Email →</span><span class="zh">写信问问 →</span></a>
+        </div>
+      </div>
+
+      <div class="b-card b-full">
+        <div>
+          <div class="b-kicker"><span class="en">03 · 1-ON-1 PARTNER</span><span class="zh">03 · 一对一专项合作</span></div>
+          <h3><span class="en">Custom Scoped For Your Brand Alone</span><span class="zh">一店一策，单独定制方案</span></h3>
+          <p style="margin-bottom:20px">
+            <span class="en">Every brand sells differently. We study your storefront first, talk directly over email, and write one clear scope and fee tailored to your actual needs.</span>
+            <span class="zh">每个品牌卖的货与面对的客人都不同。我们先看懂你的店，在邮件里把情况聊清楚，再按实际需要拟定范围与报价。</span>
+          </p>
+          <a class="btn btn-primary" href="#contact"><span class="en">Send Your Store Link ↗</span><span class="zh">发来店铺链接 ↗</span></a>
+        </div>
+        <div class="b-img-pair">
+          <div class="b-img"><img src="assets/case-outdoor.jpg" alt="Outdoor brand visual direction" style="height:230px" loading="lazy"></div>
+          <div class="b-img"><img src="assets/studio-craft.jpg" alt="Studio material craft" style="height:230px" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3-Col Feature Bar (Fresh, zero repetition with Band 10) -->
+<div class="micro-band">
+  <div class="wrap micro-grid">
+    <div class="micro-item">
+      <svg class="micro-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+      <strong><span class="en">One Email, No Price List</span><span class="zh">一封信就开始，首信不报价</span></strong>
+      <span><span class="en">Send your URL — our first reply gives 2–3 direct notes on your page, never a sales deck.</span><span class="zh">发来店铺链接，第一封回信只讲看到的实话，不发推销套餐。</span></span>
+    </div>
+    <div class="micro-item">
+      <svg class="micro-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <strong><span class="en">Draft Copy Only</span><span class="zh">只改副本，你点头才发</span></strong>
+      <span><span class="en">All work lives in a private Shopify theme copy until you test it on your own phone.</span><span class="zh">全程只在主题副本里打磨，你在自己手机上看过满意再发布。</span></span>
+    </div>
+    <div class="micro-item">
+      <svg class="micro-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-4"/></svg>
+      <strong><span class="en">30–60 Day Shared Review</span><span class="zh">上线留基线，30–60 天同看报表</span></strong>
+      <span><span class="en">We snapshot your pre-launch numbers and review the same Shopify reports together afterward.</span><span class="zh">上线前留好基线，30–60 天后按同一口径一起看真实后台数据。</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- 50-Brand & Factory Wall -->
+<section class="partners-sec" id="partners">
+  <div class="wrap">
+    <div class="partners-head">
+      <div>
+        <div class="eyebrow"><span class="en">TRACK RECORD · 50 BRANDS SHOWN · 50+ PROJECTS</span><span class="zh">实战履历 · 展示 50 家 · 50+ 一线参与</span></div>
+        <h2>
+          <span class="en">50 Retail Brands &amp; Source Factories We’ve Worked With.</span>
+          <span class="zh">一线参与过的 50 家零售品牌与源头工厂。</span>
+        </h2>
+        <p class="wall-currency-note">
+          <span class="en">Annual sales in Chinese yuan (CNY). Reference rate: US$ ≈ CNY ÷ 7.1 (Dec 2026) — shown in the detail bar below.</span>
+          <span class="zh">以下年销均为人民币口径，按品类可筛选；点选任意一家看它的关键看点。</span>
+        </p>
+      </div>
+      <div class="big-badge">
+        <b>50+</b>
+        <div>
+          <span class="en">50 brands shown · 50+ projects</span><span class="zh">展示 50 家 · 50+ 实战项目</span>
+          <small><span class="en">20 Retail · 30 Source Factories</span><span class="zh">20 家零售 · 30 家源头工厂</span></small>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-strip" role="group" aria-label="Filter by category">
+      <button type="button" class="cs-btn" data-pillar-btn="petfood" aria-pressed="false">
+        <span class="cs-thumb"><img src="assets/studio-craft.jpg" alt="Linen packaging and brushed canister detail" style="transform:scale(1.9);transform-origin:78% 62%"></span>
+        <span class="cs-info">
+          <span class="cs-num">21</span>
+          <span class="cs-lbl"><span class="en">Pet, Food &amp; Pack</span><span class="zh">宠物 · 食品 · 包装</span></span>
+          <span class="cs-sub"><span class="en">Filter category</span><span class="zh">按品类筛选</span></span>
+        </span>
+      </button>
+      <button type="button" class="cs-btn" data-pillar-btn="craft" aria-pressed="false">
+        <span class="cs-thumb"><img src="assets/studio-craft.jpg" alt="Handcrafted black ceramic bowl" style="transform:scale(1.7);transform-origin:18% 36%"></span>
+        <span class="cs-info">
+          <span class="cs-num">11</span>
+          <span class="cs-lbl"><span class="en">Craft &amp; Home</span><span class="zh">器物 · 家居日用</span></span>
+          <span class="cs-sub"><span class="en">Filter category</span><span class="zh">按品类筛选</span></span>
+        </span>
+      </button>
+      <button type="button" class="cs-btn" data-pillar-btn="apparel" aria-pressed="false">
+        <span class="cs-thumb"><img src="assets/specimen-trouser.jpg" alt="Apparel and carry goods" style="object-position:center 35%"></span>
+        <span class="cs-info">
+          <span class="cs-num">10</span>
+          <span class="cs-lbl"><span class="en">Apparel &amp; Bags</span><span class="zh">服饰 · 鞋帽箱包</span></span>
+          <span class="cs-sub"><span class="en">Filter category</span><span class="zh">按品类筛选</span></span>
+        </span>
+      </button>
+      <button type="button" class="cs-btn" data-pillar-btn="gear" aria-pressed="false">
+        <span class="cs-thumb"><img src="assets/case-3c.jpg" alt="Sports gear and hardware"></span>
+        <span class="cs-info">
+          <span class="cs-num">8</span>
+          <span class="cs-lbl"><span class="en">Sports &amp; Hardware</span><span class="zh">运动 · 五金车品</span></span>
+          <span class="cs-sub"><span class="en">Filter category</span><span class="zh">按品类筛选</span></span>
+        </span>
+      </button>
+      <button type="button" class="cs-all" id="pillar-reset" aria-pressed="true">
+        <b>50</b>
+        <span><span class="en">All</span><span class="zh">全部</span></span>
+      </button>
+    </div>
+
+    <!-- Compact 10-Col x 2-Row: 20 Retail & Content Brands -->
+    <div class="wall-group-bar wgb-retail">
+      <span><span class="en">01–20 · China Retail, Content &amp; Live-Commerce Brands (20)</span><span class="zh">01–20 · 中国零售与内容电商品牌（20 家）</span></span>
+      <span><span class="en">CNY 1.0M–3.0M/yr Scale</span><span class="zh">年销 100万–300万级</span></span>
+    </div>
+    <div class="compact-grid" id="grid-retail">
+<button type="button" class="pc pc-retail" data-group="retail" data-pillar="petfood" data-cny="3.0" data-approx="~" data-zh-name="扶余鸿瑞粮油" data-en-name="Hongrui Oil" data-zh-cat="快手老店 · 豆油粮油" data-en-cat="Pantry & Cooking Oil" data-zh-sales="约300万" data-en-sales="~CNY 3.0M" data-zh-note="6年老店零售+批发双线，日榨14吨大豆把复购做稳" data-en-note="6-yr shop pairing retail & wholesale, 14t/day press capacity"><span class="pc-num"><i></i>01</span><span class="pc-name"><span class="en">Hongrui Oil</span><span class="zh">扶余鸿瑞粮油</span></span><span class="pc-rev"><span class="en">~CNY 3.0M</span><span class="zh">约300万</span></span></button>
+<button type="button" class="pc pc-retail" data-group="retail" data-pillar="petfood" data-cny="3.0" data-approx="~" data-zh-name="金寨张之味" data-en-name="Zhangzhiwei" data-zh-cat="原生态黑猪食品" data-en-cat="Artisan Farm Foods" data-zh-sales="近300万" data-en-sales="~CNY 3.0M" data-zh-note="把大别山柴火猪油讲成产地信任，线上线下联动近300万" data-en-note="Origin story around wood-fired pork lard across live & offline"><span class="pc-num"><i></i>02</span><span class="pc-name"><span class="en">Zhangzhiwei</span><span class="zh">金寨张之味</span></span><span class="pc-rev"><span class="en">~CNY 3.0M</span><span class="zh">近300万</span></span></button>
+<button type="button" class="pc pc-retail" data-group="retail" data-pillar="petfood" data-cny="3.0" data-zh-name="马关仟佰人家" data-en-name="Qianbai Fruit" data-zh-cat="百香果 · 自建打包仓" data-en-cat="Fresh Tropical Fruit" data-zh-sales="300万" data-en-sales="CNY 3.0M" data-zh-note="自建分拣打包仓稳住生鲜品质，日均7000–8000单" data-en-note="In-house packing hub keeping fresh fruit consistent at 7k–8k orders/day"><span class="pc-num"><i></i>03</span><span class="pc-name"><span class="en">Qianbai Fruit</span><span class="zh">马关仟佰人家</span></span><span class="pc-rev"><span class="en">CNY 3.0M</span><span class="zh">300万</span></span></button>
+<button type="button" class="pc pc-retail" data-group="retail" data-pillar="petfood" data-cny="3.0" data-approx="~" data-zh-name="鸡泽双浩食品" data-en-name="Shuanghao" data-zh-cat="辣椒制品 · 休闲零食" data-en-cat="Chili & Local Snacks" data-zh-sales="约300万" data-en-sales="~CNY 3.0M" data-zh-note="把直播间搬进田间原产地，十余款地方辣味一年带货约300万" data-en-note="Field-side origin streams selling 10+ local chili & snack lines"><span class="pc-num"><i></i>04</span><span class="pc-name"><span class="en">Shuanghao</span><span class="zh">鸡泽双浩食品</span></span><span class="pc-rev"><span class="en">~CNY 3.0M</span><span class="zh">约300万</span></span></button>
+<button type="button" class="pc pc-retail" data-group="retail" data-pillar="petfood" data-cny="2.3" data-plus="+" data-zh-name="丹寨王国龙" data-en-name="Wang Guolong" data-zh-cat="竹笋酸汤 · 内容电商" data-en-cat="Regional Pantry" data-zh-sales="230万+" data-en-sales="CNY 2.3M+" data-zh-note="短视频种草配直播承接，把竹笋酸汤卖成常备复购品" data-en-note="Short-form cooking clips feeding live conversion for regional pantry goods"><span class="pc-num"><i></i>05</span><span class="pc-name"><span class="en">Wang Guolong</span><span class="zh">丹寨王国龙</span></span><span class="pc-rev"><span class="en">CNY 2.3M+</span><span class="zh">230万+</span></span></button>
+<button type="button" class="pc pc-retail" data-group="retail" data-pillar="petfood" data-cny="2.0" data-plus="+" data-zh-name="仁怀吴逸豪" data-en-name="Wuyihao Fresh" data-zh-cat="产地直发果蔬" data-en-cat="Farm-Direct Produce" data-zh-sales="200万+" data-en-sales="CNY 2.0M+" data-zh-note="自谈快递压低履约成本，产地直发果蔬卖破200万" data-en-note="Direct parcel logistics paired with farm-to-door produce fulfillment"><span class="pc-num"><i></i>06</span><span class="pc-name"><span class="en">Wuyihao Fresh</span><span class="zh">仁怀吴逸豪</span></span><span class="pc-rev"><span class="en">CNY 2.0M+</span><span class="zh">200万+</span></span></button>
+<button type="button" class="pc pc-retail" data-group="retail" data-pillar="petfood" data-cny="1.8" data-zh-name="咸丰湾田公社" data-en-name="Wantian Co-op" data-zh-cat="白茶 · 富硒农产品" data-en-cat="White Tea & Produce" data-zh-sales="180万" data-en-sales="CNY 1.8M" data-zh-note="统一分拣、包装与品控标准，让散户白茶与山货卖出品牌感" data-en-note="Unified grading & packaging turning co-op white tea into a steady brand"><span class="pc-num"><i></i>07</span><span class="pc-name"><span class="en">Wantian Co-op</span><span class="zh">咸丰湾田公社</span></span><span class="pc-rev"><span class="en">CNY 1.8M</span><span class="zh">180万</span></span></button>
+<button type="button" class="pc pc-retail" data-group="retail" data-pillar="petfood" data-cny="1.0" data-plus="+" data-zh-name="荆州香满缘" data-en-name="Wangxiaowang" data-zh-cat="松滋柑橘 · 自有品牌" data-en-cat="Branded Citrus DTC" data-zh-sales="100万+" data-en-sales="CNY 1.0M+" data-zh-note="给季节柑橘做出自有品牌包装与分级，告别低价走通货" data-en-note="Turned seasonal citrus into a graded DTC label instead of bulk fruit"><span class="pc-num"><i></i>08</span><span class="pc-name"><span class="en">Wangxiaowang</span><span class="zh">荆州香满缘</span></span><span class="pc-rev"><span class="en">CNY 1.0M+</span><span class="zh">100万+</span></span></button>
+<button type="button" class="pc pc-retail" data-group="retail" data-pillar="craft" data-cny="3.0" data-zh-name="宜昌义麟商贸" data-en-name="Yilin Home" data-zh-cat="家居日用 · 全链路自营" data-en-cat="Home Essentials" data-zh-sales="300万" data-en-sales="CNY 3.0M" data-zh-note="拍摄、修图、上架、打包全自营，从2人小店做到20人团队" data-en-note="In-house photo, listing & packing scaled from 2 people to a 20-person team"><span class="pc-num"><i></i>09</span><span class="pc-name"><span class="en">Yilin Home</span><span class="zh">宜昌义麟商贸</span></span><span class="pc-rev"><span class="en">CNY 3.0M</span><span class="zh">300万</span></span></button>
+<button type="button" class="pc pc-retail" data-group="retail" data-pillar="petfood" data-cny="3.0" data-zh-name="庆元羽林电商" data-en-name="Yulin Pet" data-zh-cat="垂直鹦鹉宠物 · 100+SKU" data-en-cat="Vertical Pet Supplies" data-zh-sales="300万" data-en-sales="CNY 3.0M" data-zh-note="100+ SKU 只围着一只鸟转，靠高频复购跑出300万" data-en-note="100+ bird-care products built around repeat owners"><span class="pc-num"><i></i>10</span><span class="pc-name"><span class="en">Yulin Pet</span><span class="zh">庆元羽林电商</span></span><span class="pc-rev"><span class="en">CNY 3.0M</span><span class="zh">300万</span></span></button>
+<button type="button" class="pc pc-retail" data-group="retail" data-pillar="petfood" data-cny="3.0" data-approx="~" data-zh-name="永城展昭食品" data-en-name="Zhanzhao Food" data-zh-cat="自有工厂 · 卤味爆款" data-en-cat="Artisan Braised Snacks" data-zh-sales="可达300万" data-en-sales="~CNY 3.0M" data-zh-note="自有工厂直发地方卤味，单品打透做到日销1500单" data-en-note="Factory-direct braised snacks reaching 1,500 daily orders"><span class="pc-num"><i></i>11</span><span class="pc-name"><span class="en">Zhanzhao Food</span><span class="zh">永城展昭食品</span></span><span class="pc-rev"><span class="en">~CNY 3.0M</span><span class="zh">可达300万</span></span></button>
+<button type="button" class="pc pc-retail" data-group="retail" data-pillar="apparel" data-cny="3.0" data-approx="~" data-zh-name="贵港坤安贸易" data-en-name="Kunan Apparel" data-zh-cat="休闲服童装 · 日发千单" data-en-cat="Casual & Kids Apparel" data-zh-sales="约300万" data-en-sales="~CNY 3.0M" data-zh-note="稳住日常休闲与童装尺码标准，日均稳定出货1500–2000单" data-en-note="Consistent sizing & fulfillment at 1,500–2,000 daily apparel orders"><span class="pc-num"><i></i>12</span><span class="pc-name"><span class="en">Kunan Apparel</span><span class="zh">贵港坤安贸易</span></span><span class="pc-rev"><span class="en">~CNY 3.0M</span><span class="zh">约300万</span></span></button>
+<button type="button" class="pc pc-retail" data-group="retail" data-pillar="petfood" data-cny="2.5" data-approx="~" data-zh-name="贵州朋来乐" data-en-name="Penglaile" data-zh-cat="扎佐蹄髈 · 3 直播间" data-en-cat="Heritage Prepared Food" data-zh-sales="约250万" data-en-sales="~CNY 2.5M" data-zh-note="老字号自建3个直播间，把堂食名菜变成年卖两三万只的线上硬货" data-en-note="3 in-house live rooms turning a heritage dish into 20k–30k online orders"><span class="pc-num"><i></i>13</span><span class="pc-name"><span class="en">Penglaile</span><span class="zh">贵州朋来乐</span></span><span class="pc-rev"><span class="en">~CNY 2.5M</span><span class="zh">约250万</span></span></button>
+<button type="button" class="pc pc-retail" data-group="retail" data-pillar="petfood" data-cny="2.0" data-plus="+" data-zh-name="岳西珊珊锅巴" data-en-name="Shanshan" data-zh-cat="手工糯米锅巴 · 3000㎡厂" data-en-cat="Handcrafted Rice Crisps" data-zh-sales="200万+" data-en-sales="CNY 2.0M+" data-zh-note="把手工现做过程搬到镜头前，从推车做成3000㎡自有厂房" data-en-note="Showed hand-toasted craft on camera to grow into a 3,000 m² facility"><span class="pc-num"><i></i>14</span><span class="pc-name"><span class="en">Shanshan</span><span class="zh">岳西珊珊锅巴</span></span><span class="pc-rev"><span class="en">CNY 2.0M+</span><span class="zh">200万+</span></span></button>
+<button type="button" class="pc pc-retail" data-group="retail" data-pillar="petfood" data-cny="2.0" data-plus="+" data-zh-name="阜南陈杰网店" data-en-name="Chenjie Spice" data-zh-cat="会龙辣椒 · 源头直发" data-en-cat="Origin Chili & Spice" data-zh-sales="200万+" data-en-sales="CNY 2.0M+" data-zh-note="省去中间商、原产地直发餐桌，靠单一辣椒品类破200万" data-en-note="Single-origin chili shipped direct from growers without middlemen"><span class="pc-num"><i></i>15</span><span class="pc-name"><span class="en">Chenjie Spice</span><span class="zh">阜南陈杰网店</span></span><span class="pc-rev"><span class="en">CNY 2.0M+</span><span class="zh">200万+</span></span></button>
+<button type="button" class="pc pc-retail" data-group="retail" data-pillar="craft" data-cny="2.0" data-plus="+" data-zh-name="尼西黑陶" data-en-name="Nixi Pottery" data-zh-cat="非遗手工黑陶 · 30万+粉" data-en-cat="Handcrafted Black Ceramics" data-zh-sales="200万+" data-en-sales="CNY 2.0M+" data-zh-note="真实手作与烧制故事聚起30万+粉丝，带动线上种草与进村成交" data-en-note="Authentic hand-shaping video stories drew 300k+ followers & studio sales"><span class="pc-num"><i></i>16</span><span class="pc-name"><span class="en">Nixi Pottery</span><span class="zh">尼西黑陶</span></span><span class="pc-rev"><span class="en">CNY 2.0M+</span><span class="zh">200万+</span></span></button>
+<button type="button" class="pc pc-retail" data-group="retail" data-pillar="craft" data-cny="2.0" data-plus="+" data-zh-name="鸡泽宝妹多肉" data-en-name="Baomei Plants" data-zh-cat="温室多肉 · 年发 5.4万单" data-en-cat="Live Potted Succulents" data-zh-sales="200万+" data-en-sales="CNY 2.0M+" data-zh-note="提前讲清养护与冬季包装，34座温室一年发走5.4万单活体多肉" data-en-note="Clear care guides & winter packing drove 54,000 live plant orders/yr"><span class="pc-num"><i></i>17</span><span class="pc-name"><span class="en">Baomei Plants</span><span class="zh">鸡泽宝妹多肉</span></span><span class="pc-rev"><span class="en">CNY 2.0M+</span><span class="zh">200万+</span></span></button>
+<button type="button" class="pc pc-retail" data-group="retail" data-pillar="petfood" data-cny="1.0" data-approx="~" data-zh-name="九江龚华明" data-en-name="Gonghuaming" data-zh-cat="7 店多平台特产品牌" data-en-cat="Multi-Channel Specialty" data-zh-sales="约100万" data-en-sales="~CNY 1.0M" data-zh-note="15年深耕本地特产，7店多平台矩阵稳住日均百单" data-en-note="15-yr regional specialty label running 7 storefronts across platforms"><span class="pc-num"><i></i>18</span><span class="pc-name"><span class="en">Gonghuaming</span><span class="zh">九江龚华明</span></span><span class="pc-rev"><span class="en">~CNY 1.0M</span><span class="zh">约100万</span></span></button>
+<button type="button" class="pc pc-retail" data-group="retail" data-pillar="petfood" data-cny="1.0" data-plus="+" data-zh-name="庆元吴海斌" data-en-name="Haibin Pet" data-zh-cat="竹木鸟宠家具全套生态" data-en-cat="Bamboo Pet Furniture" data-zh-sales="100万+" data-en-sales="CNY 1.0M+" data-zh-note="把本地竹木工艺嫁接到鸟宠赛道，做出箱、具、灯、食全套生态" data-en-note="Local bamboo craft adapted into cages, lighting & feed for pet birds"><span class="pc-num"><i></i>19</span><span class="pc-name"><span class="en">Haibin Pet</span><span class="zh">庆元吴海斌</span></span><span class="pc-rev"><span class="en">CNY 1.0M+</span><span class="zh">100万+</span></span></button>
+<button type="button" class="pc pc-retail" data-group="retail" data-pillar="petfood" data-cny="1.0" data-plus="+" data-zh-name="绥滨栾洋特产" data-en-name="Luanyang Farm" data-zh-cat="黑土地生鲜 · 高复购" data-en-cat="Fresh Organic Produce" data-zh-sales="100万+" data-en-sales="CNY 1.0M+" data-zh-note="自营22个大棚与20人打包队，黑土地鲜菜一年卖出15吨" data-en-note="22 greenhouses & dedicated packing crew shipping 15 tons of produce/yr"><span class="pc-num"><i></i>20</span><span class="pc-name"><span class="en">Luanyang Farm</span><span class="zh">绥滨栾洋特产</span></span><span class="pc-rev"><span class="en">CNY 1.0M+</span><span class="zh">100万+</span></span></button>
+    </div>
+
+    <!-- Compact 10-Col x 3-Row: 30 Source Factories -->
+    <div class="wall-group-bar wgb-factory">
+      <span><span class="en">21–50 · China Source Factories &amp; Manufacturers (30)</span><span class="zh">21–50 · 中国产业带源头工厂与供应链（30 家）</span></span>
+      <span><span class="en">Source Factory Scale (CNY)</span><span class="zh">源头产销规模</span></span>
+    </div>
+    <div class="compact-grid" id="grid-factory">
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="petfood" data-cny="1.35" data-zh-name="杭州丰瀛包装" data-en-name="Fengying Pack" data-zh-cat="纸杯纸碗 · 百万级出货" data-en-cat="Foodservice Packaging" data-zh-sales="135万" data-en-sales="CNY 1.35M" data-zh-note="纸杯、纸碗双主品均破百万件，餐饮耗材一站配齐" data-en-note="1M+ cups and 1.35M+ bowls shipped/yr as one-stop foodservice pack"><span class="pc-num"><i></i>21</span><span class="pc-name"><span class="en">Fengying Pack</span><span class="zh">杭州丰瀛包装</span></span><span class="pc-rev"><span class="en">CNY 1.35M</span><span class="zh">135万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="gear" data-cny="1.3" data-zh-name="台州富冠迪" data-en-name="Fuguandi" data-zh-cat="橡塑精密小件 · 1500万件" data-en-cat="Molded Rubber & Plastics" data-zh-sales="130万" data-en-sales="CNY 1.3M" data-zh-note="橡塑小件极致走量，单品年出1500万件靠品控留住老客" data-en-note="15M molded rubber & plastic parts/yr built on repeatable tolerances"><span class="pc-num"><i></i>22</span><span class="pc-name"><span class="en">Fuguandi</span><span class="zh">台州富冠迪</span></span><span class="pc-rev"><span class="en">CNY 1.3M</span><span class="zh">130万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="craft" data-cny="2.4" data-zh-name="义乌优锐嘉" data-en-name="Youruijia" data-zh-cat="塑料日用品 · 年出300万件" data-en-cat="Consumer Plastics" data-zh-sales="240万" data-en-sales="CNY 2.4M" data-zh-note="把日用塑料件做成强周转标准品，年出300万件" data-en-note="3M everyday plastic goods/yr driven by fast mold turnaround"><span class="pc-num"><i></i>23</span><span class="pc-name"><span class="en">Youruijia</span><span class="zh">义乌优锐嘉</span></span><span class="pc-rev"><span class="en">CNY 2.4M</span><span class="zh">240万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="gear" data-cny="1.5" data-zh-name="江门海滔五金" data-en-name="Haitao Metal" data-zh-cat="伸缩置物架 · 酒柜五金" data-en-cat="Architectural Storage" data-zh-sales="150万" data-en-sales="CNY 1.5M" data-zh-note="大件非标家居五金，仅1.3万件即做出150万高客单" data-en-note="Higher-ticket steel racks & wine shelving: 13k units at CNY 1.5M/yr"><span class="pc-num"><i></i>24</span><span class="pc-name"><span class="en">Haitao Metal</span><span class="zh">江门海滔五金</span></span><span class="pc-rev"><span class="en">CNY 1.5M</span><span class="zh">150万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="gear" data-cny="2.8" data-zh-name="德州翼通车业" data-en-name="Yitong Mobility" data-zh-cat="电动观光车 · 高客单制造" data-en-cat="Electric Utility Vehicles" data-zh-sales="280万" data-en-sales="CNY 2.8M" data-zh-note="项目型高客单制造：年出50辆电动观光车即做到280万" data-en-note="High-ticket B2B build: 50 electric utility vehicles delivering CNY 2.8M/yr"><span class="pc-num"><i></i>25</span><span class="pc-name"><span class="en">Yitong Mobility</span><span class="zh">德州翼通车业</span></span><span class="pc-rev"><span class="en">CNY 2.8M</span><span class="zh">280万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="gear" data-cny="2.89" data-zh-name="义乌蓝龙车品" data-en-name="Lanlong Auto" data-zh-cat="汽车用品 · 年出35万件" data-en-cat="Automotive Accessories" data-zh-sales="289万" data-en-sales="CNY 2.89M" data-zh-note="卖车品核心卖的是适配，年出35万件冲至289万" data-en-note="350k auto accessories/yr anchored on clear vehicle fitment"><span class="pc-num"><i></i>26</span><span class="pc-name"><span class="en">Lanlong Auto</span><span class="zh">义乌蓝龙车品</span></span><span class="pc-rev"><span class="en">CNY 2.89M</span><span class="zh">289万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="craft" data-cny="1.1" data-zh-name="义乌银玲线带" data-en-name="Yinling Trim" data-zh-cat="细分工艺铃铛 · 2000万只" data-en-cat="Craft & Hardware Trim" data-zh-sales="110万" data-en-sales="CNY 1.1M" data-zh-note="2006年老商行吃透铃铛单一细分，年出2000万只" data-en-note="20-year specialist shipping 20M craft bells a year"><span class="pc-num"><i></i>27</span><span class="pc-name"><span class="en">Yinling Trim</span><span class="zh">义乌银玲线带</span></span><span class="pc-rev"><span class="en">CNY 1.1M</span><span class="zh">110万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="craft" data-cny="1.2" data-zh-name="义乌劳珍电商" data-en-name="Laozhen Craft" data-zh-cat="工艺装饰品 · 年出50万件" data-en-cat="Decorative Crafts" data-zh-sales="120万" data-en-sales="CNY 1.2M" data-zh-note="纯线上工艺装饰品运营，靠款式上新节奏年出50万件" data-en-note="500k decorative craft pieces/yr backed by steady seasonal drops"><span class="pc-num"><i></i>28</span><span class="pc-name"><span class="en">Laozhen Craft</span><span class="zh">义乌劳珍电商</span></span><span class="pc-rev"><span class="en">CNY 1.2M</span><span class="zh">120万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="apparel" data-cny="1.0" data-zh-name="佳冠达箱包" data-en-name="Jiaguanda" data-zh-cat="源头箱包制造 · 20万只" data-en-cat="Luggage & Carry Goods" data-zh-sales="100万" data-en-sales="CNY 1.0M" data-zh-note="山东源头箱包厂直供，年出20万只稳站百万线" data-en-note="Direct carry-goods factory shipping 200k bags/yr"><span class="pc-num"><i></i>29</span><span class="pc-name"><span class="en">Jiaguanda</span><span class="zh">佳冠达箱包</span></span><span class="pc-rev"><span class="en">CNY 1.0M</span><span class="zh">100万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="apparel" data-cny="2.04" data-zh-name="伊依莀浓服饰" data-en-name="Yiyi Apparel" data-zh-cat="高客单服饰 · 1.59万件" data-en-cat="Cut-and-Sew Apparel" data-zh-sales="204万" data-en-sales="CNY 2.04M" data-zh-note="不做低价跑量，1.59万件高客单成衣做到204万" data-en-note="Higher-margin cut-and-sew line: 15.9k garments at CNY 2.04M/yr"><span class="pc-num"><i></i>30</span><span class="pc-name"><span class="en">Yiyi Apparel</span><span class="zh">伊依莀浓服饰</span></span><span class="pc-rev"><span class="en">CNY 2.04M</span><span class="zh">204万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="apparel" data-cny="1.2" data-zh-name="上海织羽衣" data-en-name="Zhiyuyi Knit" data-zh-cat="女装针织梭织 · 小单快反" data-en-cat="Women's Knit & Woven" data-zh-sales="120万" data-en-sales="CNY 1.2M" data-zh-note="针织与梭织双产线小单快反，帮客户压低首单库存风险" data-en-note="Small-batch knit & woven quick-turn production reducing inventory risk"><span class="pc-num"><i></i>31</span><span class="pc-name"><span class="en">Zhiyuyi Knit</span><span class="zh">上海织羽衣</span></span><span class="pc-rev"><span class="en">CNY 1.2M</span><span class="zh">120万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="gear" data-cny="2.8" data-zh-name="泉兴日用品厂" data-en-name="Quanxing Auto" data-zh-cat="汽车装饰小件 · 180万件" data-en-cat="Auto Interior Goods" data-zh-sales="280万" data-en-sales="CNY 2.8M" data-zh-note="车内高频装饰小件工厂直出，年销180万件做到280万" data-en-note="1.8M auto interior accessories/yr shipped direct from factory floor"><span class="pc-num"><i></i>32</span><span class="pc-name"><span class="en">Quanxing Auto</span><span class="zh">泉兴日用品厂</span></span><span class="pc-rev"><span class="en">CNY 2.8M</span><span class="zh">280万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="apparel" data-cny="1.0" data-zh-name="义乌艾苏饰品" data-en-name="Aisu Jewelry" data-zh-cat="潮流饰品 · 年出50万件" data-en-cat="Fashion Accessories" data-zh-sales="100万" data-en-sales="CNY 1.0M" data-zh-note="快反潮流饰品年出50万件，靠视觉图与选款速度出圈" data-en-note="500k trend jewelry pieces/yr driven by fast styling refreshes"><span class="pc-num"><i></i>33</span><span class="pc-name"><span class="en">Aisu Jewelry</span><span class="zh">义乌艾苏饰品</span></span><span class="pc-rev"><span class="en">CNY 1.0M</span><span class="zh">100万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="gear" data-cny="2.9" data-zh-name="扬州炫力体育" data-en-name="Xuanli Sports" data-zh-cat="运动护膝护具 · 50万件" data-en-cat="Athletic Compression Gear" data-zh-sales="290万" data-en-sales="CNY 2.9M" data-zh-note="护膝护腰护肘成套布局，年出50万件贴近290万上限" data-en-note="500k+ knee, wrist & waist braces/yr across a full compression range"><span class="pc-num"><i></i>34</span><span class="pc-name"><span class="en">Xuanli Sports</span><span class="zh">扬州炫力体育</span></span><span class="pc-rev"><span class="en">CNY 2.9M</span><span class="zh">290万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="apparel" data-cny="2.0" data-zh-name="偃师千雨鞋帽" data-en-name="Qianyu Shoes" data-zh-cat="鞋靴鞋垫帽饰 · 25万件" data-en-cat="Footwear & Headwear" data-zh-sales="200万" data-en-sales="CNY 2.0M" data-zh-note="依托偃师鞋业产业带做鞋垫与帽饰搭配，年出25万件" data-en-note="250k footwear, insoles & headwear units/yr from a shoe-belt hub"><span class="pc-num"><i></i>35</span><span class="pc-name"><span class="en">Qianyu Shoes</span><span class="zh">偃师千雨鞋帽</span></span><span class="pc-rev"><span class="en">CNY 2.0M</span><span class="zh">200万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="petfood" data-cny="3.0" data-zh-name="喵金莹宠物" data-en-name="Miaojinying" data-zh-cat="宠物用品 · 首年60万件" data-en-cat="Pet Goods Supply" data-zh-sales="300万" data-en-sales="CNY 3.0M" data-zh-note="新团队精准踩中宠物品类节奏，首年即出60万件做到300万" data-en-note="First-year breakout shipping 600k pet items to CNY 3.0M"><span class="pc-num"><i></i>36</span><span class="pc-name"><span class="en">Miaojinying</span><span class="zh">喵金莹宠物</span></span><span class="pc-rev"><span class="en">CNY 3.0M</span><span class="zh">300万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="gear" data-cny="1.98" data-zh-name="苏州凯福莱" data-en-name="Kaifulai" data-zh-cat="工业保温材料 · 源头厂" data-en-cat="Thermal Materials" data-zh-sales="198万" data-en-sales="CNY 1.98M" data-zh-note="玻璃棉与岩棉等工业保温品，把规格参数讲清楚做到近200万" data-en-note="Clear spec sheets for thermal insulation boards reaching CNY 1.98M/yr"><span class="pc-num"><i></i>37</span><span class="pc-name"><span class="en">Kaifulai</span><span class="zh">苏州凯福莱</span></span><span class="pc-rev"><span class="en">CNY 1.98M</span><span class="zh">198万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="apparel" data-cny="1.0" data-zh-name="义乌达耀辅料" data-en-name="Dayao Trim" data-zh-cat="服装配套辅料 · 12.5万件" data-en-cat="Apparel Trims" data-zh-sales="100万" data-en-sales="CNY 1.0M" data-zh-note="专做服装配套辅料，12.5万件稳稳承接成衣品牌复购" data-en-note="125k apparel trim orders/yr serving repeat cut-and-sew clients"><span class="pc-num"><i></i>38</span><span class="pc-name"><span class="en">Dayao Trim</span><span class="zh">义乌达耀辅料</span></span><span class="pc-rev"><span class="en">CNY 1.0M</span><span class="zh">100万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="craft" data-cny="1.39" data-zh-name="义乌诗彤家居" data-en-name="Shitong Home" data-zh-cat="高频日用百货 · 2200万件" data-en-cat="Everyday Household" data-zh-sales="139万" data-en-sales="CNY 1.39M" data-zh-note="极致走量模型：2200万件高频小百货打穿供应链成本" data-en-note="22M everyday household units/yr built for ultra-lean unit cost"><span class="pc-num"><i></i>39</span><span class="pc-name"><span class="en">Shitong Home</span><span class="zh">义乌诗彤家居</span></span><span class="pc-rev"><span class="en">CNY 1.39M</span><span class="zh">139万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="petfood" data-cny="2.7" data-zh-name="义乌集润包装" data-en-name="Jirun Pack" data-zh-cat="礼品包装盒 · 年出500万只" data-en-cat="Rigid Gift Packaging" data-zh-sales="270万" data-en-sales="CNY 2.7M" data-zh-note="盒子的手感，决定礼盒敢卖多少钱 · 年出500万只" data-en-note="5M rigid gift boxes/yr — tactile packaging that supports brand margin"><span class="pc-num"><i></i>40</span><span class="pc-name"><span class="en">Jirun Pack</span><span class="zh">义乌集润包装</span></span><span class="pc-rev"><span class="en">CNY 2.7M</span><span class="zh">270万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="apparel" data-cny="1.8" data-zh-name="洪合儒曼毛衫" data-en-name="Ruman Wool" data-zh-cat="羊毛衫针织厂 · 9万件" data-en-cat="Wool Sweaters & Knits" data-zh-sales="180万" data-en-sales="CNY 1.8M" data-zh-note="洪合毛衫带直供，9万件毛衣与针织衫吃透秋冬旺季" data-en-note="90k wool sweaters & knits/yr direct from the Honghe knitwear hub"><span class="pc-num"><i></i>41</span><span class="pc-name"><span class="en">Ruman Wool</span><span class="zh">洪合儒曼毛衫</span></span><span class="pc-rev"><span class="en">CNY 1.8M</span><span class="zh">180万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="apparel" data-cny="1.15" data-zh-name="新利泳装厂" data-en-name="Xinli Swim" data-zh-cat="泳装产业带 · 67万件" data-en-cat="Swimwear Manufacturing" data-zh-sales="115万" data-en-sales="CNY 1.15M" data-zh-note="葫芦岛泳装带工厂，吃准季节窗口年出67.6万件" data-en-note="676k swimwear units/yr timed to peak seasonal demand"><span class="pc-num"><i></i>42</span><span class="pc-name"><span class="en">Xinli Swim</span><span class="zh">新利泳装厂</span></span><span class="pc-rev"><span class="en">CNY 1.15M</span><span class="zh">115万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="petfood" data-cny="1.85" data-zh-name="久帝新材料" data-en-name="Jiudi Straws" data-zh-cat="饮品耗材 · 年出3000万支" data-en-cat="Beverage Consumables" data-zh-sales="185万" data-en-sales="CNY 1.85M" data-zh-note="快消耗材拼复购与产能，吸管单类年出3000万支" data-en-note="30M beverage straws/yr built on dependable repeat supply"><span class="pc-num"><i></i>43</span><span class="pc-name"><span class="en">Jiudi Straws</span><span class="zh">久帝新材料</span></span><span class="pc-rev"><span class="en">CNY 1.85M</span><span class="zh">185万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="craft" data-cny="2.29" data-zh-name="上海利茸贸易" data-en-name="Lirong Care" data-zh-cat="家用清洁用品 · 12.4万件" data-en-cat="Home Cleaning Goods" data-zh-sales="229万" data-en-sales="CNY 2.29M" data-zh-note="刚需清洁品讲清使用场景与效用，12.4万件做到229万" data-en-note="124k home cleaning goods/yr sold through clear use-case framing"><span class="pc-num"><i></i>44</span><span class="pc-name"><span class="en">Lirong Care</span><span class="zh">上海利茸贸易</span></span><span class="pc-rev"><span class="en">CNY 2.29M</span><span class="zh">229万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="gear" data-cny="3.0" data-zh-name="永康博轩工贸" data-en-name="Boxuan Fit" data-zh-cat="源头健身器材 · 10万件" data-en-cat="Home Fitness Equipment" data-zh-sales="300万" data-en-sales="CNY 3.0M" data-zh-note="永康五金制造底子，10万件家用健身器材做到300万" data-en-note="100k home fitness pieces/yr direct from a Yongkang hardware plant"><span class="pc-num"><i></i>45</span><span class="pc-name"><span class="en">Boxuan Fit</span><span class="zh">永康博轩工贸</span></span><span class="pc-rev"><span class="en">CNY 3.0M</span><span class="zh">300万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="craft" data-cny="1.0" data-zh-name="小菜丫厨具" data-en-name="Xiaocaiya" data-zh-cat="厨房用具工厂 · 60万件" data-en-cat="Kitchen & Cookware" data-zh-sales="100万" data-en-sales="CNY 1.0M" data-zh-note="厨房高频刚需小件，靠稳定供货年出60万件" data-en-note="600k everyday kitchen tools/yr built on reliable wholesale fill"><span class="pc-num"><i></i>46</span><span class="pc-name"><span class="en">Xiaocaiya</span><span class="zh">小菜丫厨具</span></span><span class="pc-rev"><span class="en">CNY 1.0M</span><span class="zh">100万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="apparel" data-cny="1.0" data-zh-name="莘玥饰品厂" data-en-name="Xinyue Studio" data-zh-cat="源头饰品厂 · 30万件" data-en-cat="Boutique Jewelry" data-zh-sales="100万" data-en-sales="CNY 1.0M" data-zh-note="小厂直出精品饰品，30万件兼顾款式更新与交期" data-en-note="300k boutique jewelry pieces/yr balancing fresh designs & lead times"><span class="pc-num"><i></i>47</span><span class="pc-name"><span class="en">Xinyue Studio</span><span class="zh">莘玥饰品厂</span></span><span class="pc-rev"><span class="en">CNY 1.0M</span><span class="zh">100万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="craft" data-cny="2.0" data-zh-name="万创相框厂" data-en-name="Wanchuang" data-zh-cat="家居相框装饰 · 166万件" data-en-cat="Picture Frames & Decor" data-zh-sales="200万" data-en-sales="CNY 2.0M" data-zh-note="家居装饰相框单类深挖，年出166万件稳拿200万" data-en-note="1.66M picture frames/yr focused on one clean home-decor niche"><span class="pc-num"><i></i>48</span><span class="pc-name"><span class="en">Wanchuang</span><span class="zh">万创相框厂</span></span><span class="pc-rev"><span class="en">CNY 2.0M</span><span class="zh">200万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="petfood" data-cny="2.5" data-zh-name="佛山和盛科技" data-en-name="Hesheng Pack" data-zh-cat="软包装设备与袋 · 3600万件" data-en-cat="Flexible Packaging" data-zh-sales="250万" data-en-sales="CNY 2.5M" data-zh-note="设备研发+包装袋一体化，两大主品年出3600万件" data-en-note="Packaging machinery + 36M flexible pouches/yr under one roof"><span class="pc-num"><i></i>49</span><span class="pc-name"><span class="en">Hesheng Pack</span><span class="zh">佛山和盛科技</span></span><span class="pc-rev"><span class="en">CNY 2.5M</span><span class="zh">250万</span></span></button>
+<button type="button" class="pc pc-factory" data-group="factory" data-pillar="craft" data-cny="1.5" data-zh-name="中山聚宝楼" data-en-name="Jubaolou" data-zh-cat="细分文化工艺灯 · 80万件" data-en-cat="Cultural Craftware" data-zh-sales="150万" data-en-sales="CNY 1.5M" data-zh-note="垂直文化礼俗用品，酥油灯单一品类年出80万件需求极稳" data-en-note="800k cultural butter lamps/yr serving steady niche demand"><span class="pc-num"><i></i>50</span><span class="pc-name"><span class="en">Jubaolou</span><span class="zh">中山聚宝楼</span></span><span class="pc-rev"><span class="en">CNY 1.5M</span><span class="zh">150万</span></span></button>
+    </div>
+
+    <div class="roster-inspector" id="roster-inspector" aria-live="polite">
+      <div class="ri-main">
+        <div class="ri-top">
+          <strong id="ri-title"><span class="en">Yulin Pet · 庆元羽林电商</span><span class="zh">庆元羽林电商 · Yulin Pet</span></strong>
+          <span class="ri-meta" id="ri-meta"><span class="en">Vertical Pet Supplies · CNY 3.0M/yr (~US$420k)</span><span class="zh">垂直鹦鹉宠物 · 年销 300万</span></span>
+        </div>
+        <div class="ri-note" id="ri-note"><span class="en">100+ bird-care products built around repeat owners</span><span class="zh">100+ SKU 只围着一只鸟转，靠高频复购跑出300万</span></div>
+      </div>
+      <div class="ri-hint"><span class="en">Select any tile above to see its key edge.</span><span class="zh">悬停或轻点上方任意一家，看它的关键打法。</span></div>
+    </div>
+
+    <p class="roster-foot">
+      <span class="en">Selected from 50+ China-based retail brands and source factories our founder has worked directly with (CNY 1M–3M/yr scale; US$ figures converted at CNY ÷ 7.1, Dec 2026). Revenue figures reflect each business’s own operations.</span>
+      <span class="zh">以上节选自创始人一线参与过的 50 余家中国零售品牌与源头工厂（年销 100 万–300 万级）。以上数据代表各品牌自身经营实绩。</span>
+    </p>
+  </div>
+</section>
+
+<!-- How We Work (No repetition with Band 8!) -->
+<section class="sage-banner">
+  <div class="wrap">
+    <div class="eyebrow"><span class="en">HOW WE WORK</span><span class="zh">合作规矩</span></div>
+    <h2>
+      <span class="en">Clear Scope. Calm Craft. Zero Guesswork.</span>
+      <span class="zh">把规矩放在明处，把功夫花在实处。</span>
+    </h2>
+    <div class="rules-4">
+      <div class="r4-box">
+        <strong><span class="en">01 · Live Store Untouched</span><span class="zh">01 · 线上店铺零打扰</span></strong>
+        <span><span class="en">Your live traffic keeps running normally while every layout change is built and previewed privately.</span><span class="zh">你当前的客流与订单丝毫不受干扰，所有调整都在私密预览环境完成。</span></span>
+      </div>
+      <div class="r4-box">
+        <strong><span class="en">02 · Real Device Checks</span><span class="zh">02 · 双端真机视角验收</span></strong>
+        <span><span class="en">Verified across iPhone and Android — variants, cart totals, and the path to checkout.</span><span class="zh">苹果与安卓逐项验收尺码切换、购物袋金额与结账路径。</span></span>
+      </div>
+      <div class="r4-box">
+        <strong><span class="en">03 · Scoped Privately</span><span class="zh">03 · 看懂店铺再定报价</span></strong>
+        <span><span class="en">No public menu. Scope and fee match the actual work your store needs.</span><span class="zh">这里不挂统一套餐，读懂你的店之后按实际工作量私下报价。</span></span>
+      </div>
+      <div class="r4-box">
+        <strong><span class="en">04 · No Inflated Promises</span><span class="zh">04 · 不拍胸脯画饼</span></strong>
+        <span><span class="en">We never promise fixed % lifts — only honest design craft judged against real store numbers.</span><span class="zh">不承诺虚高的转化百分比，只用扎实的页面改造配真实后台数据检验。</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Our Edge -->
+<section class="mission-sec" id="edge">
+  <div class="wrap">
+    <div class="mission-grid">
+      <div>
+        <div class="eyebrow"><span class="en">OUR EDGE</span><span class="zh">我们的底气</span></div>
+        <h2>
+          <span class="en">Good Design Speaks For The Product — And Makes Ordering Natural.</span>
+          <span class="zh">好的设计替产品说话，<br>让顾客顺理成章地买单。</span>
+        </h2>
+        <p>
+          <span class="en">We came up inside China’s most demanding e-commerce market, where a mobile product page has only seconds to earn trust.</span>
+          <span class="zh">我们在竞争最充分的中国电商一线成长起来——在小小的手机屏幕上，几秒钟就决定顾客是否愿意相信你、留下来买单。</span>
+        </p>
+        <p>
+          <span class="en">We bring that product, conversion, and supply-chain fluency to independent brands worldwide, expressed with calm, restrained visual craft.</span>
+          <span class="zh">我们把对产品、供应链与购买心理的深刻理解带给全球独立品牌，用克制而有分寸的视觉呈现出来；把喧闹留在原地。</span>
+        </p>
+        <a class="btn btn-ivory" href="#compare"><span class="en">Revisit Before &amp; After ↑</span><span class="zh">再看改前改后 ↑</span></a>
+      </div>
+      <div class="mission-visual">
+        <img src="assets/studio-craft.jpg" alt="Minimalist black pottery and tactile textile craft" loading="lazy">
+        <img src="assets/case-3c.jpg" alt="Architectural consumer hardware detail" loading="lazy">
+      </div>
+    </div>
+
+    <div class="snap-grid">
+      <div class="snap-card">
+        <div class="snap-idx"><span class="en">01 · CNY 3.0M / yr</span><span class="zh">01 · 年销 300万</span></div>
+        <div class="snap-fact"><span class="en">Expanded a few essentials into 100+ bird-care SKUs → steady repeat orders at CNY 3.0M/yr.</span><span class="zh">围绕垂直人群延展 100+ 鸟宠单品 → 复购稳定，跑出年销 300 万。</span></div>
+        <div class="snap-brand"><span class="en">Yulin Pet</span><span class="zh">羽林电商</span></div>
+        <span class="snap-pill"><span class="en">Line Extension</span><span class="zh">选品延展</span></span>
+      </div>
+      <div class="snap-card">
+        <div class="snap-idx"><span class="en">02 · CNY 2.0M+ / yr</span><span class="zh">02 · 年销 200万+</span></div>
+        <div class="snap-fact"><span class="en">Showed hand-shaping craft &amp; kiln stories on video → 300k+ followers and CNY 2.0M+/yr.</span><span class="zh">把真实手作过程讲成可信故事 → 聚起 30 万+ 粉丝，年销破 200 万。</span></div>
+        <div class="snap-brand"><span class="en">Nixi Pottery</span><span class="zh">尼西黑陶</span></div>
+        <span class="snap-pill"><span class="en">Craft Narrative</span><span class="zh">内容叙事</span></span>
+      </div>
+      <div class="snap-card">
+        <div class="snap-idx"><span class="en">03 · CNY 2.0M+ / yr</span><span class="zh">03 · 年发 5.4万单</span></div>
+        <div class="snap-fact"><span class="en">Made care guides &amp; winter shipping clear upfront → 54,000 live plant orders a year.</span><span class="zh">提前讲清养护方法与冬季配送 → 年发 5.4 万单活体多肉。</span></div>
+        <div class="snap-brand"><span class="en">Baomei Plants</span><span class="zh">宝妹多肉</span></div>
+        <span class="snap-pill"><span class="en">Pre-Sale Clarity</span><span class="zh">售前答疑</span></span>
+      </div>
+      <div class="snap-card">
+        <div class="snap-idx"><span class="en">04 · CNY 2.9M / yr</span><span class="zh">04 · 年销 290万</span></div>
+        <div class="snap-fact"><span class="en">Refined fit &amp; compression details at the factory → 500,000+ supports shipped a year.</span><span class="zh">源头把控贴合度与尺码说明 → 年出 50 万件护具，年销 290 万。</span></div>
+        <div class="snap-brand"><span class="en">Xuanli Sports</span><span class="zh">扬州炫力</span></div>
+        <span class="snap-pill"><span class="en">Source Fit Craft</span><span class="zh">源头改款</span></span>
+      </div>
+      <div class="snap-card">
+        <div class="snap-idx"><span class="en">05 · CNY 2.7M / yr</span><span class="zh">05 · 年销 270万</span></div>
+        <div class="snap-fact"><span class="en">Put packaging spend where hands feel it first → 5,000,000 rigid gift boxes a year.</span><span class="zh">把成本花在顾客摸得到的地方 → 年出 500 万只礼盒，年销 270 万。</span></div>
+        <div class="snap-brand"><span class="en">Jirun Pack</span><span class="zh">集润包装</span></div>
+        <span class="snap-pill"><span class="en">Packaging Margin</span><span class="zh">包装溢价</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Email CTA -->
+<section class="warm-cta" id="contact">
+  <div class="wrap">
+    <h2>
+      <span class="en">Which Product Page Should I Look At First?</span>
+      <span class="zh">第一眼，你最想让我看哪个商品页？</span>
+    </h2>
+    <p class="warm-cta-lead">
+      <span class="en">First reply: 2–3 specific notes on your page — no price list. If we’re not the right fit, I’ll tell you so. Attach one phone screenshot that feels off if you have one.</span>
+      <span class="zh">第一封回信不报价，只告诉你我看到的 2–3 处具体问题；如果不合适也会直说。随手附一张最别扭的手机截图，判断更准。</span>
+    </p>
+    <div class="cta-mail-row">
+      <a class="btn btn-primary" id="mailto-main" href="mailto:runqishi7@gmail.com">runqishi7@gmail.com ↗</a>
+      <button class="btn btn-ivory" id="copy-btn" aria-live="polite"><span class="en">Copy Email</span><span class="zh">复制邮箱</span></button>
+    </div>
+
+    <!-- Ready-to-Send Email Draft Card -->
+    <div class="draft-card">
+      <div class="draft-head">
+        <span>
+          <span class="en">To: <strong>runqishi7@gmail.com</strong> · Subject: <strong>Storefront look — [Brand]</strong></span>
+          <span class="zh">收件人：<strong>runqishi7@gmail.com</strong> · 主题：<strong>店铺页面看一眼 — [品牌名]</strong></span>
+        </span>
+        <button type="button" class="draft-copy-btn" id="copy-draft-btn" aria-live="polite"><span class="en">Copy draft</span><span class="zh">复制草稿</span></button>
+      </div>
+      <div class="draft-body">
+        <div><span class="d-num">①</span><span><span class="en">Store link: ___</span><span class="zh">店铺链接：___</span></span></div>
+        <div><span class="d-num">②</span><span><span class="en">The one thing that feels off (or what customers often ask): ___</span><span class="zh">最让你别扭的一处（或顾客常问的问题）：___</span></span></div>
+      </div>
+      <div class="draft-sign">
+        <span><span class="en">Arrived from our email? Just hit reply — same inbox.</span><span class="zh">如果是从我们的邮件点进来的，直接回复原邮件即可。</span></span>
+        <b><span class="en">— Runqi, founder</span><span class="zh">— Runqi，创始人</span></b>
+      </div>
+    </div>
+
+    <div class="warm-cta-sub">
+      <span class="en">Direct With Founder &nbsp;|&nbsp; No Forms &nbsp;|&nbsp; Reply Within One Business Day</span>
+      <span class="zh">创始人直接回信 &nbsp;|&nbsp; 无需填表 &nbsp;|&nbsp; 通常一个工作日内回复</span>
+    </div>
+  </div>
+</section>
+
+<!-- Value Ribbon -->
+<div class="ribbon-band" aria-hidden="true">
+  <div class="rb-row"><div class="rb-track"><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scene Over Cutout</span><span class="zh">画面先于参数</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Calm Over Clutter</span><span class="zh">克制胜过喧闹</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Answers Beside Price</span><span class="zh">疑虑在价格旁答完</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Thumb-First Mobile</span><span class="zh">以手机拇指为先</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Honest Material Detail</span><span class="zh">近景材质说服买家</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Private Theme Copy</span><span class="zh">只在副本里交付</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scoped 1-on-1</span><span class="zh">一店一策单独定制</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Founder Direct Inbox</span><span class="zh">创始人邮箱直回</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scene Over Cutout</span><span class="zh">画面先于参数</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Calm Over Clutter</span><span class="zh">克制胜过喧闹</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Answers Beside Price</span><span class="zh">疑虑在价格旁答完</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Thumb-First Mobile</span><span class="zh">以手机拇指为先</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Honest Material Detail</span><span class="zh">近景材质说服买家</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Private Theme Copy</span><span class="zh">只在副本里交付</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scoped 1-on-1</span><span class="zh">一店一策单独定制</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Founder Direct Inbox</span><span class="zh">创始人邮箱直回</span></span></div></div><div class="rb-row"><div class="rb-track rb-rev"><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Thumb-First Mobile</span><span class="zh">以手机拇指为先</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Honest Material Detail</span><span class="zh">近景材质说服买家</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Private Theme Copy</span><span class="zh">只在副本里交付</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scoped 1-on-1</span><span class="zh">一店一策单独定制</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Founder Direct Inbox</span><span class="zh">创始人邮箱直回</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scene Over Cutout</span><span class="zh">画面先于参数</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Calm Over Clutter</span><span class="zh">克制胜过喧闹</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Answers Beside Price</span><span class="zh">疑虑在价格旁答完</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Thumb-First Mobile</span><span class="zh">以手机拇指为先</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Honest Material Detail</span><span class="zh">近景材质说服买家</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Private Theme Copy</span><span class="zh">只在副本里交付</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scoped 1-on-1</span><span class="zh">一店一策单独定制</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Founder Direct Inbox</span><span class="zh">创始人邮箱直回</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scene Over Cutout</span><span class="zh">画面先于参数</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Calm Over Clutter</span><span class="zh">克制胜过喧闹</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Answers Beside Price</span><span class="zh">疑虑在价格旁答完</span></span></div></div><div class="rb-row"><div class="rb-track"><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Private Theme Copy</span><span class="zh">只在副本里交付</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scoped 1-on-1</span><span class="zh">一店一策单独定制</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Founder Direct Inbox</span><span class="zh">创始人邮箱直回</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scene Over Cutout</span><span class="zh">画面先于参数</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Calm Over Clutter</span><span class="zh">克制胜过喧闹</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Answers Beside Price</span><span class="zh">疑虑在价格旁答完</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Thumb-First Mobile</span><span class="zh">以手机拇指为先</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Honest Material Detail</span><span class="zh">近景材质说服买家</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Private Theme Copy</span><span class="zh">只在副本里交付</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scoped 1-on-1</span><span class="zh">一店一策单独定制</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Founder Direct Inbox</span><span class="zh">创始人邮箱直回</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Scene Over Cutout</span><span class="zh">画面先于参数</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Calm Over Clutter</span><span class="zh">克制胜过喧闹</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Answers Beside Price</span><span class="zh">疑虑在价格旁答完</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Thumb-First Mobile</span><span class="zh">以手机拇指为先</span></span><span class="rb-item"><i class="rb-dot">✦</i><span class="en">Honest Material Detail</span><span class="zh">近景材质说服买家</span></span></div></div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap ft-grid">
+    <div class="ft-left">
+      <div>
+        <a class="logo" href="#top">SLATE</a>
+        <p>
+          <span class="en">1-on-1 storefront &amp; conversion design for independent consumer brands. Conversations happen over email.</span>
+          <span class="zh">为独立消费品牌提供一对一店铺体验与转化设计。深度交流全程在邮件里完成。</span>
+        </p>
+        <div class="ft-mail-box">
+          <span>runqishi7@gmail.com</span>
+          <button class="ft-copy-mini" id="copy-btn-ft"><span class="en">Copy</span><span class="zh">复制</span></button>
+        </div>
+      </div>
+      <div class="ft-legal">© 2026 SLATE Studio</div>
+    </div>
+
+    <div class="ft-right">
+      <div class="ft-statement">
+        <span class="en">Good products deserve pages made with the same care. Which product page should I look at first?</span>
+        <span class="zh">认真做产品的人，值得一页同样认真的页面。把你最在意的那页发来看看。</span>
+      </div>
+
+      <div class="ft-cols">
+        <div class="ft-col">
+          <h4><span class="en">Work</span><span class="zh">作品与服务</span></h4>
+          <a href="#compare"><span class="en">Before &amp; After</span><span class="zh">改前改后</span></a>
+          <a href="#services"><span class="en">What We Do</span><span class="zh">我们做什么</span></a>
+          <a href="#edge"><span class="en">Our Edge</span><span class="zh">我们的底气</span></a>
+        </div>
+        <div class="ft-col">
+          <h4><span class="en">Track Record</span><span class="zh">实战履历</span></h4>
+          <a href="#partners"><span class="en">50 Brands Shown</span><span class="zh">全部 50 家实战墙</span></a>
+          <a href="#partners" onclick="filterPillar('petfood', true)"><span class="en">Pet, Food &amp; Pack</span><span class="zh">宠物食品包装</span></a>
+          <a href="#partners" onclick="filterPillar('gear', true)"><span class="en">Sports &amp; Hardware</span><span class="zh">运动与五金</span></a>
+        </div>
+        <div class="ft-col">
+          <h4><span class="en">Contact</span><span class="zh">联系</span></h4>
+          <a id="mailto-ft" href="mailto:runqishi7@gmail.com">runqishi7@gmail.com</a>
+          <a href="#contact"><span class="en">Direct With Founder</span><span class="zh">创始人一对一</span></a>
+        </div>
+      </div>
+
+      <div class="ft-legal">
+        <span class="en">Independent storefront studies (such as RigStrips) are clearly labeled concepts based on public pages, not client engagements. We do not guarantee fixed sales or conversion lifts.</span>
+        <span class="zh">独立店铺研究（如 RigStrips）均为基于公开页面的概念重塑，非客户委托。我们不承诺固定销量或转化增长。</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const all = s => [...document.querySelectorAll(s)];
+let isZh = document.documentElement.lang === 'zh-CN';
+let slide = 1;
+let waist = '32';
+let bagCount = 0;
+let rigPack = { price: '$89.95', qty: 1 };
+let rigBag = 0;
+let selectedPartner = null;
+let openMobTile = null;
+
+function mailtoHref(zh){
+  const subject = zh ? '店铺页面看一眼 — [品牌名]' : 'Storefront look — [Brand]';
+  const body = zh
+    ? '店铺链接：\n最让我别扭的一处（或顾客常问的问题）：\n'
+    : 'Store link: \nThe one thing that feels off (or what customers often ask): \n';
+  return 'mailto:runqishi7@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function updateMailtoLinks(){
+  const href = mailtoHref(isZh);
+  $('mailto-main').href = href;
+  $('mailto-ft').href = href;
+}
+
+function setLang(zh){
+  isZh = zh;
+  document.documentElement.lang = zh ? 'zh-CN' : 'en';
+  document.title = zh
+    ? 'SLATE Studio — 独立品牌店铺体验与转化设计'
+    : 'SLATE Studio — Storefront & Conversion Design';
+  $('btn-en').setAttribute('aria-pressed', String(!zh));
+  $('btn-zh').setAttribute('aria-pressed', String(zh));
+  updateSlideUI();
+  updateRigUI();
+  updateApparelUI();
+  updateMailtoLinks();
+  if(selectedPartner) showPartnerDetail(selectedPartner, false);
+  if(openMobTile) renderInlineTile(openMobTile);
+}
+$('btn-en').onclick = () => setLang(false);
+$('btn-zh').onclick = () => setLang(true);
+
+$('menu-btn').onclick = () => {
+  const open = $('nav').classList.toggle('open');
+  $('menu-btn').setAttribute('aria-expanded', String(open));
+};
+all('#nav a').forEach(a => a.onclick = () => {
+  $('nav').classList.remove('open');
+  $('menu-btn').setAttribute('aria-expanded', 'false');
+});
+
+let pinnedHl = '';
+function setHighlight(n){
+  all('[data-hl]').forEach(el => el.classList.toggle('active', Boolean(n) && el.dataset.hl === n));
+  all('[data-hl-trigger]').forEach(el => el.classList.toggle('active', Boolean(n) && el.dataset.hlTrigger === n));
+}
+all('[data-hl-trigger]').forEach(card => {
+  const n = card.dataset.hlTrigger;
+  card.onmouseenter = () => setHighlight(n);
+  card.onmouseleave = () => setHighlight(pinnedHl);
+  card.onclick = () => { pinnedHl = pinnedHl === n ? '' : n; setHighlight(pinnedHl); };
+});
+
+function updateSlideUI(){
+  $('slide-1').hidden = slide !== 1;
+  $('slide-2').hidden = slide !== 2;
+  const html = slide === 1
+    ? '<span class="en">01 / 02 · RigStrips (US Store Study)</span><span class="zh">01 / 02 · RigStrips（美国店铺研究）</span>'
+    : '<span class="en">02 / 02 · Field Trouser (Apparel Specimen)</span><span class="zh">02 / 02 · 野外长裤（服饰样张）</span>';
+  all('[data-slide-ind]').forEach(el => { el.innerHTML = html; });
+}
+function switchSlide(delta, fromBottom){
+  slide = slide === 1 ? 2 : 1;
+  pinnedHl = '';
+  setHighlight('');
+  updateSlideUI();
+  if(fromBottom){
+    const topBar = document.querySelector('.ba-top-bar');
+    if(topBar && topBar.getBoundingClientRect().top < 80){
+      topBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+}
+all('[data-slide-prev]').forEach(b => b.onclick = () => switchSlide(-1, b.id === 'prev-slide'));
+all('[data-slide-next]').forEach(b => b.onclick = () => switchSlide(1, b.id === 'next-slide'));
+
+// Mobile Original / Redesign toggle
+all('[data-mob-btn]').forEach(btn => {
+  btn.onclick = () => {
+    const view = btn.dataset.mobBtn;
+    all('[data-mob-btn]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    all('.ba-pair-wrap').forEach(w => { w.dataset.mobView = view; });
+  };
+});
+
+// Slide 1 RigStrips gallery with 150ms fade + auto-hide inset to prevent duplication
+let rigFadeTimer = null;
+all('#rig-thumbs .re-thumb').forEach(btn => {
+  btn.onclick = () => {
+    all('#rig-thumbs .re-thumb').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    const img = $('rig-main-img');
+    const inset = $('rig-inset');
+    clearTimeout(rigFadeTimer);
+    img.classList.add('fading');
+    rigFadeTimer = setTimeout(() => {
+      img.src = btn.dataset.src;
+      img.classList.toggle('cover-mode', btn.dataset.mode === 'cover');
+      inset.classList.toggle('is-hidden', btn.dataset.inset === 'hide');
+      img.classList.remove('fading');
+    }, 150);
+  };
+});
+function updateRigUI(){
+  $('rig-price').textContent = rigPack.price;
+  $('rig-add').textContent = isZh ? ('加入购物袋 · ' + rigPack.price) : ('Add to Cart · ' + rigPack.price);
+  $('rig-bag-cnt').textContent = isZh ? ('购物袋 (' + rigBag + ')') : ('Bag (' + rigBag + ')');
+}
+all('#rig-packs .re-bopt').forEach(opt => {
+  opt.onclick = () => {
+    all('#rig-packs .re-bopt').forEach(b => b.setAttribute('aria-pressed', String(b === opt)));
+    rigPack = { price: opt.dataset.price, qty: Number(opt.dataset.qty) };
+    $('rig-toast').textContent = '';
+    updateRigUI();
+  };
+});
+$('rig-add').onclick = () => {
+  rigBag = rigPack.qty;
+  updateRigUI();
+  $('rig-toast').textContent = isZh
+    ? ('✓ 已加入购物袋 · ' + rigBag + ' 只')
+    : ('✓ Added Qty ' + rigBag + ' to bag');
+};
+
+function updateApparelUI(){
+  all('#app-sizes button').forEach(b => b.setAttribute('aria-pressed', String(b.textContent === waist)));
+  $('app-add').textContent = isZh ? ('加入购物袋 · ' + waist + ' 码 · $148') : ('Add Waist ' + waist + ' · $148');
+  $('app-bag-cnt').textContent = isZh ? ('购物袋 (' + bagCount + ')') : ('Bag (' + bagCount + ')');
+}
+all('#app-sizes button').forEach(b => {
+  b.onclick = () => { waist = b.textContent; $('app-toast').textContent = ''; updateApparelUI(); };
+});
+$('app-add').onclick = () => {
+  bagCount = 1;
+  updateApparelUI();
+  $('app-toast').textContent = isZh ? ('✓ 已加入购物袋 · ' + waist + ' 码') : ('✓ Added Waist ' + waist + ' to bag');
+};
+
+// 50-Partner Compact Wall: Pillar filter + Inspector (with USD eq at CNY ÷ 7.1) + Mobile in-place expand
+let activePillar = 'all';
+function filterPillar(p, forceOn){
+  activePillar = (!forceOn && p === activePillar && p !== 'all') ? 'all' : p;
+  all('[data-pillar-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pillarBtn === activePillar)));
+  $('pillar-reset').setAttribute('aria-pressed', String(activePillar === 'all'));
+  all('.pc').forEach(cell => {
+    cell.classList.toggle('dimmed', activePillar !== 'all' && cell.dataset.pillar !== activePillar);
+  });
+}
+all('[data-pillar-btn]').forEach(b => b.onclick = () => filterPillar(b.dataset.pillarBtn));
+$('pillar-reset').onclick = () => filterPillar('all');
+
+function usdApprox(d){
+  const cnyM = parseFloat(d.cny || '0');
+  if(!cnyM) return '';
+  const k = Math.round((cnyM * 1000 / 7.1) / 10) * 10;
+  const plus = d.plus ? '+' : '';
+  return '~US$' + k + 'k' + plus;
+}
+
+function renderInlineTile(cell){
+  let box = cell.querySelector('.pc-inline');
+  if(!box){
+    box = document.createElement('span');
+    box.className = 'pc-inline';
+    cell.appendChild(box);
+  }
+  const d = cell.dataset;
+  const catSales = isZh
+    ? (d.zhCat + ' · 年销 ' + d.zhSales)
+    : (d.enCat + ' · ' + d.enSales + '/yr (' + usdApprox(d) + ')');
+  const note = isZh ? d.zhNote : d.enNote;
+  const closeTxt = isZh ? '轻点收起 ↑' : 'Tap to close ↑';
+  box.innerHTML = '<span class="pc-inline-cat"></span><span class="pc-inline-note"></span><span class="pc-inline-close"></span>';
+  box.querySelector('.pc-inline-cat').textContent = catSales;
+  box.querySelector('.pc-inline-note').textContent = note;
+  box.querySelector('.pc-inline-close').textContent = closeTxt;
+}
+
+function showPartnerDetail(cell, toggleMob){
+  selectedPartner = cell;
+  all('.pc.selected').forEach(c => c.classList.remove('selected'));
+  cell.classList.add('selected');
+  const d = cell.dataset;
+  $('ri-title').textContent = isZh ? (d.zhName + ' · ' + d.enName) : (d.enName + ' · ' + d.zhName);
+  $('ri-meta').textContent = isZh
+    ? (d.zhCat + ' · 年销 ' + d.zhSales)
+    : (d.enCat + ' · ' + d.enSales + '/yr (' + usdApprox(d) + ')');
+  $('ri-note').textContent = isZh ? d.zhNote : d.enNote;
+
+  if(toggleMob && window.matchMedia('(max-width: 680px)').matches){
+    const wasOpen = openMobTile === cell;
+    if(openMobTile){
+      openMobTile.classList.remove('mob-open');
+      openMobTile.setAttribute('aria-expanded', 'false');
+      openMobTile = null;
+    }
+    if(!wasOpen){
+      renderInlineTile(cell);
+      cell.classList.add('mob-open');
+      cell.setAttribute('aria-expanded', 'true');
+      openMobTile = cell;
+    }
+  }
+}
+all('.pc').forEach(cell => {
+  cell.setAttribute('aria-expanded', 'false');
+  cell.onmouseenter = () => showPartnerDetail(cell, false);
+  cell.onfocus = () => showPartnerDetail(cell, false);
+  cell.onclick = () => showPartnerDetail(cell, true);
+});
+
+// Copy email & Copy draft
+async function copyText(text, btn, okEn, okZh){
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.append(ta); ta.select();
+    ok = document.execCommand('copy'); ta.remove();
+  }
+  const orig = btn.innerHTML;
+  btn.textContent = ok ? (isZh ? okZh : okEn) : text;
+  setTimeout(() => { btn.innerHTML = orig; }, 2200);
+}
+$('copy-btn').onclick = () => copyText('runqishi7@gmail.com', $('copy-btn'), 'Copied ✓', '已复制 ✓');
+$('copy-btn-ft').onclick = () => copyText('runqishi7@gmail.com', $('copy-btn-ft'), 'Copied ✓', '已复制 ✓');
+$('copy-draft-btn').onclick = () => {
+  const draft = isZh
+    ? '收件人：runqishi7@gmail.com\n主题：店铺页面看一眼 — [品牌名]\n\n1. 店铺链接：\n2. 最让我别扭的一处（或顾客常问的问题）：\n'
+    : 'To: runqishi7@gmail.com\nSubject: Storefront look — [Brand]\n\n1. Store link: \n2. The one thing that feels off (or what customers often ask): \n';
+  copyText(draft, $('copy-draft-btn'), 'Draft copied ✓', '草稿已复制 ✓');
+};
+
+updateMailtoLinks();
+</script>
+</body>
+</html>
